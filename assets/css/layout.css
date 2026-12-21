@@ -64,7 +64,8 @@
   display: flex;
   gap: var(--s-1);
 }
-.site-nav__link {
+.site-nav__link,
+.site-nav__botao {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -77,16 +78,17 @@
   min-height: 44px;
   white-space: nowrap;
 }
-/* Com 9 itens no menu, aperta o espaçamento antes de virar menu de celular */
-@media (max-width: 1280px) { .site-nav__lista { gap: 0; } .site-nav__link { padding: 0.5rem 0.6rem; } }
-@media (max-width: 1100px) { .site-nav__link { padding: 0.5rem 0.45rem; font-size: 0.8125rem; } }
-.site-nav__link:hover { color: var(--texto-forte); background: var(--neutro-100); }
-.site-nav__link[aria-current="page"] {
+/* Com muitos itens no menu, aperta o espaçamento antes de virar menu de celular */
+@media (max-width: 1280px) { .site-nav__lista { gap: 0; } .site-nav__link, .site-nav__botao { padding: 0.5rem 0.6rem; } }
+@media (max-width: 1100px) { .site-nav__link, .site-nav__botao { padding: 0.5rem 0.45rem; font-size: 0.8125rem; } }
+.site-nav__link:hover, .site-nav__botao:hover { color: var(--texto-forte); background: var(--neutro-100); }
+.site-nav__link[aria-current="page"],
+.site-nav__grupo:has([aria-current="page"]) > .site-nav__botao {
   color: var(--texto-forte);
   font-weight: var(--peso-semi);
 }
 /* V angular como marcador do item ativo — uso raro do ângulo do logo */
-.site-nav__link[aria-current="page"]::after {
+.site-nav__lista > li > .site-nav__link[aria-current="page"]::after {
   content: '';
   position: absolute;
   bottom: 2px;
@@ -96,6 +98,48 @@
   transform: translateX(-50%) rotate(-45deg) translateY(0);
   border-left: 2px solid var(--cor-azul);
   border-bottom: 2px solid var(--cor-azul);
+}
+
+/* Submenu (Ranking MT): abre ao passar o mouse, ao clicar ou pelo teclado */
+.site-nav__grupo { position: relative; }
+.site-nav__botao {
+  gap: 0.4rem;
+  background: transparent;
+  border: 0;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+.site-nav__botao::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.site-nav__sub { display: none; }
+.site-nav__grupo[data-aberto="true"] .site-nav__sub { display: block; }
+
+@media (min-width: 981px) {
+  .site-nav__sub {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    min-width: 100%;
+    padding: var(--s-1);
+    background: var(--bg-superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-md);
+    box-shadow: 0 8px 24px rgba(28, 39, 90, 0.12);
+  }
+  .site-nav__sub .site-nav__link { width: 100%; }
+  .site-nav__sub .site-nav__link[aria-current="page"] { background: var(--neutro-100); }
+}
+@media (min-width: 981px) and (hover: hover) {
+  .site-nav__grupo:hover .site-nav__sub { display: block; }
 }
 
 /* -------- Botão de menu (mobile) -------------------------- */
@@ -157,11 +201,13 @@
     padding: var(--s-3) var(--s-4);
     border-radius: var(--raio-sm);
   }
-  .site-nav__link[aria-current="page"]::after { display: none; }
+  .site-nav__lista > li > .site-nav__link[aria-current="page"]::after { display: none; }
   .site-nav__link[aria-current="page"] {
     border-left: 3px solid var(--cor-azul);
     padding-left: calc(var(--s-4) - 3px);
   }
+  .site-nav__botao { width: 100%; padding: var(--s-3) var(--s-4); justify-content: space-between; }
+  .site-nav__sub { padding-left: var(--s-4); }
   .site-header__barra { position: relative; }
   .site-header__titulo-forte { font-size: var(--ts-sm); }
 }

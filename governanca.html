@@ -12,8 +12,8 @@
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/layout.css?v=8">
-  <link rel="stylesheet" href="assets/css/governanca.css?v=4">
+  <link rel="stylesheet" href="assets/css/layout.css?v=9">
+  <link rel="stylesheet" href="assets/css/governanca.css?v=5">
   <link rel="stylesheet" href="assets/css/animacoes.css">
 </head>
 <body>
@@ -37,7 +37,13 @@
         <ul class="site-nav__lista" id="menu-principal">
           <li><a class="site-nav__link" href="index.html">Início</a></li>
           <li><a class="site-nav__link" href="eventos.html">Eventos</a></li>
-          <li><a class="site-nav__link" href="ranking.html">Ranking MT</a></li>
+          <li class="site-nav__grupo">
+            <button type="button" class="site-nav__botao" aria-expanded="false" aria-controls="submenu-ranking">Ranking MT</button>
+            <ul class="site-nav__sub" id="submenu-ranking">
+              <li><a class="site-nav__link" href="ranking.html">2026</a></li>
+              <li><a class="site-nav__link" href="ranking-2025.html">2025</a></li>
+            </ul>
+          </li>
           <li><a class="site-nav__link" href="clubes.html">Clubes</a></li>
           <li><a class="site-nav__link" href="transmissoes.html">Transmissões</a></li>
           <li><a class="site-nav__link" href="governanca.html" aria-current="page">Governança</a></li>
@@ -183,6 +189,14 @@
             </div>
             <span class="doc-card__seta" aria-hidden="true">↓</span>
           </a>
+          <a href="assets/docs/institucional/regulamento-de-competicoes.pdf" class="doc-card" target="_blank" rel="noopener">
+            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__corpo">
+              <span class="doc-card__titulo">Regulamento Geral de Competições</span>
+              <span class="doc-card__meta">Atualizado em 23/10/2026 · assinado em 21/12/2026 · 546 KB</span>
+            </div>
+            <span class="doc-card__seta" aria-hidden="true">↓</span>
+          </a>
           <a href="assets/docs/regulamento-quadro-de-arbitragem-2025.pdf" class="doc-card" target="_blank" rel="noopener">
             <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
@@ -210,15 +224,6 @@
             <span class="doc-card__seta" aria-hidden="true">↓</span>
           </a>
 
-          <a href="assets/docs/institucional/resolucao-tecnica-01-2026-valores-de-diarias.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
-            <div class="doc-card__corpo">
-              <span class="doc-card__titulo">Resolução Técnica nº 01/2026: valores de diárias</span>
-              <span class="doc-card__meta">Diária mínima e máxima da equipe de trabalho dos eventos · 16/12/2026 · assinado · 321 KB</span>
-            </div>
-            <span class="doc-card__seta" aria-hidden="true">↓</span>
-          </a>
-
           <a href="notas.html#001-2026" class="doc-card">
             <div class="doc-card__icone"><span class="doc-card__icone-texto">CIRC</span></div>
             <div class="doc-card__corpo">
@@ -232,10 +237,143 @@
       </div>
     </section>
 
+    <!-- ATAS: PDFs gerados por projetos/documentos-site/preparar.py, sem dados pessoais -->
+    <section class="secao" id="atas" style="padding-top: 0;">
+      <div class="container">
+        <div class="secao__cabecalho">
+          <div>
+            <span class="secao__rotulo">Deliberações</span>
+            <h2 class="secao__titulo">Atas de Assembleias</h2>
+          </div>
+        </div>
+
+        <h3 class="docs-ano">2026</h3>
+        <div class="docs-lista">
+          <a href="assets/docs/atas/ata-02-2026-conselho-fiscal.pdf" class="doc-card" target="_blank" rel="noopener">
+            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__corpo">
+              <span class="doc-card__titulo">Ata nº 02/2026: Conselho Fiscal</span>
+              <span class="doc-card__meta">15/12/2026 · contas de 2026, com o Relatório Financeiro anexo · 278 KB</span>
+            </div>
+            <span class="doc-card__seta" aria-hidden="true">↓</span>
+          </a>
+          <a href="assets/docs/atas/ata-01-2026-assembleia-geral-ordinaria.pdf" class="doc-card" target="_blank" rel="noopener">
+            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__corpo">
+              <span class="doc-card__titulo">Ata nº 01/2026: Assembleia Geral Ordinária</span>
+              <span class="doc-card__meta">11/01/2026 · contas de 2025, calendário e taxas de 2026 · 162 KB</span>
+            </div>
+            <span class="doc-card__seta" aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <h3 class="docs-ano">2025</h3>
+        <div class="docs-lista">
+          <a href="assets/docs/atas/ata-07-2025-conselho-fiscal.pdf" class="doc-card" target="_blank" rel="noopener">
+            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__corpo">
+              <span class="doc-card__titulo">Ata nº 07/2025: Conselho Fiscal</span>
+              <span class="doc-card__meta">20/12/2025 · contas de 2025 · 128 KB</span>
+            </div>
+            <span class="doc-card__seta" aria-hidden="true">↓</span>
+          </a>
+          <a href="assets/docs/atas/ata-06-2025-reuniao-extraordinaria.pdf" class="doc-card" target="_blank" rel="noopener">
+            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__corpo">
+              <span class="doc-card__titulo">Ata nº 06/2025: Assembleia Extraordinária</span>
+              <span class="doc-card__meta">05/10/2025 · avaliação da IV Copa Mato Grosso · 145 KB</span>
+            </div>
+            <span class="doc-card__seta" aria-hidden="true">↓</span>
+          </a>
+          <a href="assets/docs/atas/ata-05-2025-reuniao-extraordinaria.pdf" class="doc-card" target="_blank" rel="noopener">
+            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__corpo">
+              <span class="doc-card__titulo">Ata nº 05/2025: Assembleia Extraordinária</span>
+              <span class="doc-card__meta">07/09/2025 · avaliação da III Copa Mato Grosso · 208 KB</span>
+            </div>
+            <span class="doc-card__seta" aria-hidden="true">↓</span>
+          </a>
+          <a href="assets/docs/atas/ata-04-2025-conselho-fiscal.pdf" class="doc-card" target="_blank" rel="noopener">
+            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__corpo">
+              <span class="doc-card__titulo">Ata nº 04/2025: Conselho Fiscal</span>
+              <span class="doc-card__meta">08/06/2025 · balancete de 2024 · 321 KB</span>
+            </div>
+            <span class="doc-card__seta" aria-hidden="true">↓</span>
+          </a>
+          <a href="assets/docs/atas/ata-03-2025-assembleia-extraordinaria.pdf" class="doc-card" target="_blank" rel="noopener">
+            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__corpo">
+              <span class="doc-card__titulo">Ata nº 03/2025: Assembleia Extraordinária</span>
+              <span class="doc-card__meta">08/06/2025 · avaliação da II Copa Mato Grosso e calendário · 188 KB</span>
+            </div>
+            <span class="doc-card__seta" aria-hidden="true">↓</span>
+          </a>
+          <a href="assets/docs/atas/ata-02-2025-assembleia-extraordinaria.pdf" class="doc-card" target="_blank" rel="noopener">
+            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__corpo">
+              <span class="doc-card__titulo">Ata nº 02/2025: Assembleia Extraordinária</span>
+              <span class="doc-card__meta">25/01/2025 · repasses, TRA dos clubes e cursos · 609 KB</span>
+            </div>
+            <span class="doc-card__seta" aria-hidden="true">↓</span>
+          </a>
+          <a href="assets/docs/atas/ata-01-2025-assembleia-geral-ordinaria.pdf" class="doc-card" target="_blank" rel="noopener">
+            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__corpo">
+              <span class="doc-card__titulo">Ata nº 01/2025: Assembleia Geral Ordinária</span>
+              <span class="doc-card__meta">10/01/2025 · contas de 2024 e eleição da diretoria 2025–2028 · 731 KB</span>
+            </div>
+            <span class="doc-card__seta" aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <p class="docs-nota">Versões para consulta pública: dados pessoais, como documentos, endereços, e-mails e IPs dos signatários, foram suprimidos. As atas originais assinadas ficam arquivadas na Federação.</p>
+      </div>
+    </section>
+
+    <!-- RELATÓRIOS -->
+    <section class="secao" id="relatorios" style="padding-top: 0;">
+      <div class="container">
+        <div class="secao__cabecalho">
+          <div>
+            <span class="secao__rotulo">Prestação de contas</span>
+            <h2 class="secao__titulo">Relatórios Administrativos e Finanças</h2>
+          </div>
+        </div>
+
+        <div class="docs-lista">
+          <a href="assets/docs/relatorios/relatorio-administrativo-2026.pdf" class="doc-card" target="_blank" rel="noopener">
+            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__corpo">
+              <span class="doc-card__titulo">Relatório Administrativo 2026</span>
+              <span class="doc-card__meta">Registros, eventos, clubes e Troféu Eficiência · 14 páginas · 817 KB</span>
+            </div>
+            <span class="doc-card__seta" aria-hidden="true">↓</span>
+          </a>
+          <a href="assets/docs/relatorios/relatorio-financeiro-2026.pdf" class="doc-card" target="_blank" rel="noopener">
+            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__corpo">
+              <span class="doc-card__titulo">Relatório Financeiro 2026</span>
+              <span class="doc-card__meta">Receitas, despesas e saldo até 15/12/2026 · 12 páginas · 382 KB</span>
+            </div>
+            <span class="doc-card__seta" aria-hidden="true">↓</span>
+          </a>
+          <a href="assets/docs/relatorios/relatorio-administrativo-2025.pdf" class="doc-card" target="_blank" rel="noopener">
+            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__corpo">
+              <span class="doc-card__titulo">Relatório Administrativo 2025</span>
+              <span class="doc-card__meta">Inclui o balanço financeiro de 2025 · 28 páginas · 6,8 MB</span>
+            </div>
+            <span class="doc-card__seta" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="container" style="padding-bottom: var(--s-16);">
       <div class="aviso" role="status">
         <span class="aviso__rotulo">Fonte</span>
-        <span>Atas das assembleias de 2025 e 2026 e circulares da FMTTM. O Regulamento de Competições 2026 será publicado em breve.</span>
+        <span>Atas das assembleias de 2025 e 2026 e circulares da FMTTM.</span>
       </div>
     </section>
 
@@ -282,11 +420,11 @@
       </div>
       <div class="site-footer__base">
         <span>© 2026 FMTTM · Todos os direitos reservados</span>
-        <span>Última atualização · 23 OUT 2026</span>
+        <span>Última atualização · 21 DEZ 2026</span>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/animacoes.js?v=2" defer></script>
+  <script src="assets/js/animacoes.js?v=3" defer></script>
 </body>
 </html>

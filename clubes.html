@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/layout.css?v=8">
+  <link rel="stylesheet" href="assets/css/layout.css?v=9">
   <link rel="stylesheet" href="assets/css/clubes.css?v=4">
   <link rel="stylesheet" href="assets/css/animacoes.css">
 </head>
@@ -37,7 +37,13 @@
         <ul class="site-nav__lista" id="menu-principal">
           <li><a class="site-nav__link" href="index.html">Início</a></li>
           <li><a class="site-nav__link" href="eventos.html">Eventos</a></li>
-          <li><a class="site-nav__link" href="ranking.html">Ranking MT</a></li>
+          <li class="site-nav__grupo">
+            <button type="button" class="site-nav__botao" aria-expanded="false" aria-controls="submenu-ranking">Ranking MT</button>
+            <ul class="site-nav__sub" id="submenu-ranking">
+              <li><a class="site-nav__link" href="ranking.html">2026</a></li>
+              <li><a class="site-nav__link" href="ranking-2025.html">2025</a></li>
+            </ul>
+          </li>
           <li><a class="site-nav__link" href="clubes.html" aria-current="page">Clubes</a></li>
           <li><a class="site-nav__link" href="transmissoes.html">Transmissões</a></li>
           <li><a class="site-nav__link" href="governanca.html">Governança</a></li>
@@ -210,7 +216,7 @@
             </div>
             <dl class="clube-card__meta">
               <dt>Responsável</dt> <dd>Daniel Couto</dd>
-              <dt>Contato</dt>     <dd><a href="https://wa.me/5565999909014" target="_blank" rel="noopener">(65) 99990-9014</a></dd>
+              <dt>Contato</dt>     <dd><a href="https://wa.me/5565999909914" target="_blank" rel="noopener">(65) 99990-9914</a></dd>
               <dt>Instagram</dt>   <dd><a href="https://www.instagram.com/dombosco.tm/" target="_blank" rel="noopener">@dombosco.tm</a></dd>
             </dl>
           </article>
@@ -346,7 +352,7 @@
     busca.addEventListener('input', filtrar);
     filtro.addEventListener('change', filtrar);
   </script>
-  <script src="assets/js/animacoes.js?v=2" defer></script>
+  <script src="assets/js/animacoes.js?v=3" defer></script>
 
 </body>
 </html>

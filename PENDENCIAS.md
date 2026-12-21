@@ -12,7 +12,7 @@ A IV Copa Mato Grosso foi encerrada no site (`evento-copa-mt-4.html`); o botão 
   - as sedes, que aparecem como "Sede a definir";
   - as datas das Copas MT e da Copa Brasil, porque a lista embaixo da planilha ainda traz as de 2026.
   Quando sair cada circular, criar a página do evento e trocar o cartão `<div>` por um link.
-- [ ] 2025: o filtro de ano já existe em Eventos, mas não há eventos de 2025 cadastrados no site.
+- [ ] 2025: o filtro de ano já existe em Eventos, mas não há eventos de 2025 cadastrados no site. As 5 Copas MT (CBTM 4542, 4544, 4545, 4546 e 4547) e a Copa Brasil de 2025 (4554 olímpico e 4551 paralímpico) estão em `eventos\inscrições e resultados\` e já entram no `ranking-2025.html`.
 
 ## 2. Fotos
 
@@ -34,11 +34,10 @@ Fotos que servem: horizontais, de jogo, pódio, arbitragem, estrutura e público
 - [ ] Balanço e DRE de 2025 (os dois cards ainda dizem "Em breve").
 - [ ] Alvará e cartão CNPJ.
 - [ ] Convênio 1841-2025: objeto, vigência, contrapartida, termo assinado e prestação de contas.
-- [ ] Ata da AGO 2025: só publicar uma versão sem e-mails, IPs de assinantes e lista de presença.
 
 ## 4. Governança
 
-- [ ] Regulamento de Competições 2026: `governanca.html` diz "será publicado em breve".
+- [ ] CPF do presidente aparece no carimbo da assinatura digital de 4 PDFs que já estão no ar: circulares da Copa MT 1ª e 4ª etapas e da Liga MT 2ª etapa, e a Resolução Técnica nº 01/2026 (tabelas de preços). Trocar por cópias sem o CPF e aumentar o `?v=` dos links.
 
 ## 5. Conferência geral
 

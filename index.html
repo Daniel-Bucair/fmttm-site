@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="assets/css/tokens.css?v=4">
   <link rel="stylesheet" href="assets/css/base.css?v=4">
   <link rel="stylesheet" href="assets/css/components.css?v=4">
-  <link rel="stylesheet" href="assets/css/layout.css?v=8">
+  <link rel="stylesheet" href="assets/css/layout.css?v=9">
   <link rel="stylesheet" href="assets/css/home.css?v=7">
   <link rel="stylesheet" href="assets/css/carrossel.css?v=4">
   <link rel="stylesheet" href="assets/css/animacoes.css?v=4">
@@ -39,7 +39,13 @@
         <ul class="site-nav__lista" id="menu-principal">
           <li><a class="site-nav__link" href="index.html" aria-current="page">Início</a></li>
           <li><a class="site-nav__link" href="eventos.html">Eventos</a></li>
-          <li><a class="site-nav__link" href="ranking.html">Ranking MT</a></li>
+          <li class="site-nav__grupo">
+            <button type="button" class="site-nav__botao" aria-expanded="false" aria-controls="submenu-ranking">Ranking MT</button>
+            <ul class="site-nav__sub" id="submenu-ranking">
+              <li><a class="site-nav__link" href="ranking.html">2026</a></li>
+              <li><a class="site-nav__link" href="ranking-2025.html">2025</a></li>
+            </ul>
+          </li>
           <li><a class="site-nav__link" href="clubes.html">Clubes</a></li>
           <li><a class="site-nav__link" href="transmissoes.html">Transmissões</a></li>
           <li><a class="site-nav__link" href="governanca.html">Governança</a></li>
@@ -433,6 +439,6 @@
     })();
   </script>
   <script src="assets/js/carrossel.js" defer></script>
-  <script src="assets/js/animacoes.js?v=2" defer></script>
+  <script src="assets/js/animacoes.js?v=3" defer></script>
 </body>
 </html>

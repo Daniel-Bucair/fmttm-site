@@ -191,12 +191,34 @@
   }
 
   // -------------------------------------------------------
+  // 4. Submenus (Ranking MT): abre ao clicar; fecha fora, com Esc ou ao sair com Tab
+  // -------------------------------------------------------
+  function configurarSubmenus() {
+    document.querySelectorAll('.site-nav__grupo').forEach((grupo) => {
+      const botao = grupo.querySelector('.site-nav__botao');
+      const abrir = (sim) => {
+        grupo.dataset.aberto = String(sim);
+        botao.setAttribute('aria-expanded', String(sim));
+      };
+      botao.addEventListener('click', () => abrir(grupo.dataset.aberto !== 'true'));
+      document.addEventListener('click', (e) => { if (!grupo.contains(e.target)) abrir(false); });
+      grupo.addEventListener('focusout', (e) => {
+        if (e.relatedTarget && !grupo.contains(e.relatedTarget)) abrir(false);
+      });
+      grupo.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && grupo.dataset.aberto === 'true') { abrir(false); botao.focus(); }
+      });
+    });
+  }
+
+  // -------------------------------------------------------
   // Boot
   // -------------------------------------------------------
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => { iniciar(); configurarMenu(); });
+    document.addEventListener('DOMContentLoaded', () => { iniciar(); configurarMenu(); configurarSubmenus(); });
   } else {
     iniciar();
     configurarMenu();
+    configurarSubmenus();
   }
 })();
