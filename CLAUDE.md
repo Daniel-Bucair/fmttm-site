@@ -1,6 +1,6 @@
 # Site da FMTTM
 
-Site institucional da **Federação Matogrossense de Tênis de Mesa — FMTTM** (CNPJ 07.898.945/0001-11, e-mail fedmt@cbtm.org.br, Instagram @tenisdemesamt). A sigla correta é FMTTM, nunca "FTMMT".
+Site institucional da **Federação Matogrossense de Tênis de Mesa — FMTTM** (CNPJ 07.898.945/0001-11, e-mail fedmt@cbtm.org.br, Instagram @tenisdemesa.mt). A sigla correta é FMTTM, nunca "FTMMT".
 
 O que falta fazer está em @PENDENCIAS.md. Ao concluir um item, tire-o de lá no mesmo commit.
 
@@ -22,7 +22,7 @@ O que falta fazer está em @PENDENCIAS.md. Ao concluir um item, tire-o de lá no
 - **Ranking MT** é gerado, não editado à mão: `ranking.html` (2026, temporada atual) e `ranking-2025.html`. O menu é um submenu por ano (`.site-nav__grupo`) repetido em todas as páginas; ao abrir um ano novo, acrescente o link em todas e ajuste `ANO_ATUAL` no gerador. Rode `py projetos\ranking-estadual\pagina_site.py eventos\ranking-estadual-AAAA.xlsx projetos\site-fmttm AAAA` a partir da pasta da Federação; a página é refeita inteira. Estilo em `assets/css/ranking.css`. Publica só nome, clube, pontos e torneios.
 - **Atas e relatórios** de Governança (`assets/docs/atas/` e `assets/docs/relatorios/`) são cópias sem dados pessoais, geradas por `py projetos\documentos-site\preparar.py` a partir da pasta da Federação. Nunca copie o original de `administrativo\atas\` direto para o site. Para uma ata nova, acrescente-a na lista `ATAS` do script, rode `py projetos\documentos-site\verificar.py <arquivo.pdf>`, confira o PDF gerado a olho e crie o cartão em `governanca.html`; se o PDF já estiver no ar, aumente o `?v=` do link.
 - **Ícones de Governança**: cada cartão usa um desenho do conjunto `<symbol id="ico-...">` no começo de `governanca.html`. Documento novo: copie um cartão do mesmo tipo e troque só o `href="#ico-..."` se precisar. A cor vem da seção (regulamentos azul, atas verde, relatórios azul-claro).
-- **Convênios** da Transparência ficam no array `CONVENIOS`, no script do fim de `transparencia.html`.
+- **Convênios** da Transparência ficam no array `CONVENIOS`, no script do fim de `transparencia.html`: cada objeto gera a linha e a ficha do Art. 23. `situacao: 'Aprovado'` é projeto aprovado com termo a assinar, e soma nos totais; quando o termo for assinado, trocar para `'Em execução'`, retirar o `aviso` e preencher assinatura, publicação e valor liberado (prazo: 10 dias após o extrato no DOE). Campo `null` aparece como "A divulgar". Remunerações só por função, sem nome nem CPF.
 
 ## Dados pessoais
 

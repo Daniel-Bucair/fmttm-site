@@ -32,7 +32,8 @@ Fotos que servem: horizontais, de jogo, pódio, arbitragem, estrutura e público
 - [ ] Endereço: o cadastro na Receita diz Várzea Grande; o rodapé do site diz "Cuiabá — Mato Grosso". Definir qual vale.
 - [ ] Balanço e DRE de 2025 (os dois cards ainda dizem "Em breve").
 - [ ] Alvará e cartão CNPJ.
-- [ ] Convênio 1841-2025: objeto, vigência, contrapartida, termo assinado e prestação de contas.
+- [ ] Convênio 1841-2025: a ficha do Art. 23 está preenchida. Confirmar a data de protocolo da prestação de contas (usado o ofício de 08/09/2026; o prazo era 29/06/2026) e publicar o resultado da análise quando sair.
+- [ ] Projeto 1341-2026 (Calendário de Eventos 2027): aprovado, R$ 500.670,23, já somado nos totais; termo a assinar na semana de 21/12/2026. Com o termo, preencher assinatura, extrato no DOE e valor liberado na ficha, em até 10 dias após o extrato. O `projeto-secel-2027.pdf` da Governança e o Caderno de Encargos ainda citam R$ 500.901,63.
 
 ## 4. Governança
 

@@ -13,10 +13,23 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/layout.css?v=9">
-  <link rel="stylesheet" href="assets/css/transparencia.css?v=5">
+  <link rel="stylesheet" href="assets/css/transparencia.css?v=6">
   <link rel="stylesheet" href="assets/css/animacoes.css">
 </head>
 <body>
+
+  <svg width="0" height="0" style="position: absolute;" aria-hidden="true" focusable="false">
+    <symbol id="ico-estatuto" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5z"/><path d="M5.5 12.5v5M10 12.5v5M14 12.5v5M18.5 12.5v5M3.5 20.5h17"/></symbol>
+    <symbol id="ico-financeiro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M15 9c-.4-1.2-1.5-1.8-3-1.8-1.7 0-3 .8-3 2.3 0 3.2 6.2 1.5 6.2 4.8 0 1.5-1.4 2.5-3.2 2.5s-3-.8-3.3-2.2M12 5.3v13.4"/></symbol>
+    <symbol id="ico-pessoas" viewBox="0 0 24 24"><circle cx="12" cy="7" r="2.7"/><circle cx="5" cy="9.5" r="2"/><circle cx="19" cy="9.5" r="2"/><path d="M7 19.5v-2.5c0-2.7 2-4.5 5-4.5s5 1.8 5 4.5v2.5zM1.8 18v-1.8c0-1.8 1.2-2.9 3.2-2.9M22.2 18v-1.8c0-1.8-1.2-2.9-3.2-2.9"/></symbol>
+    <symbol id="ico-tudo" viewBox="0 0 24 24"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></symbol>
+    <symbol id="ico-convenio" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5zM3.5 20.5h17M6 12.5v5M12 12.5v5M18 12.5v5"/></symbol>
+    <symbol id="ico-declaracao" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.500c0 4.700 3.200 8 7.500 9.500 4.300-1.500 7.500-4.800 7.500-9.500V6z"/><path d="m8.700 12 2.300 2.300 4.300-4.600"/></symbol>
+    <symbol id="ico-documento" viewBox="0 0 24 24"><path d="M14 3H5.500v18h13V7.500zM14 3v4.500h4.500M8.500 12h7M8.500 16h7"/></symbol>
+    <symbol id="ico-alvara" viewBox="0 0 24 24"><path d="M4 10v10.500h16V10M3 10l2-6h14l2 6zM9.500 20.500V15h5v5.500"/></symbol>
+    <symbol id="ico-calendario" viewBox="0 0 24 24"><path d="M4 5.500h16v15H4zM4 10h16M8 3v4.500M16 3v4.500"/></symbol>
+    <symbol id="ico-trofeu" viewBox="0 0 24 24"><path d="M7.500 4h9v5.500a4.500 4.500 0 0 1-9 0zM12 14v4M8.500 20.500h7M10 18h4v2.500M7.500 5.500H4v1.500a3.500 3.500 0 0 0 3.700 3.500M16.500 5.500H20v1.500a3.500 3.500 0 0 1-3.700 3.500"/></symbol>
+  </svg>
 
   <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
@@ -59,72 +72,76 @@
     <section class="pagina-cabecalho pagina-cabecalho--foto">
       <img class="pagina-cabecalho__foto" src="assets/img/cabecalho-clubes.webp" alt="">
       <div class="container">
-        <span class="pagina-cabecalho__rotulo">Portal de Transparência Ativa</span>
+        <div class="transp-selos">
+          <span class="transp-selo">Portal de Transparência Ativa</span>
+          <span class="transp-selo transp-selo--norma">Art. 23 · IN nº 002/2026/SEFAZ/CGE</span>
+        </div>
         <h1 class="pagina-cabecalho__titulo">Transparência pública e prestação de contas.</h1>
-        <p class="pagina-cabecalho__frase">A FMTTM publica os recursos públicos recebidos, seus documentos institucionais e a composição da sua gestão, em atenção à IN Conjunta SEPLAN/SEFAZ/CGE nº 001/2016 e à Lei nº 13.019/2014.</p>
+        <p class="pagina-cabecalho__frase">A FMTTM publica os recursos públicos recebidos, a situação de cada parceria, seus documentos institucionais e a composição da sua gestão.</p>
+
+        <div class="painel-resumo" role="group" aria-label="Resumo">
+          <div class="painel-resumo__item">
+            <span class="painel-resumo__rot">Recursos captados</span>
+            <span class="painel-resumo__num painel-resumo__num--ouro" id="res-total">R$ 869 mil</span>
+            <span class="painel-resumo__sub">Recursos públicos de Mato Grosso</span>
+          </div>
+          <div class="painel-resumo__item">
+            <span class="painel-resumo__rot">Convênios oficiais</span>
+            <span class="painel-resumo__num" id="res-convenios">2</span>
+            <span class="painel-resumo__sub" id="res-situacao">1 aprovado · 1 encerrado</span>
+          </div>
+          <div class="painel-resumo__item">
+            <span class="painel-resumo__rot">Órgãos parceiros</span>
+            <span class="painel-resumo__num">1</span>
+            <span class="painel-resumo__sub">SECEL-MT, pelo FUNDED-MT</span>
+          </div>
+          <div class="painel-resumo__item">
+            <span class="painel-resumo__rot">Situação cadastral</span>
+            <span class="painel-resumo__num painel-resumo__num--verde">Ativa</span>
+            <span class="painel-resumo__sub">CNPJ 07.898.945/0001-11</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- PAINEL -->
-    <section class="painel-resumo" aria-label="Resumo">
-      <div class="container painel-resumo__grid">
-        <div class="painel-resumo__item">
-          <span class="painel-resumo__rot">Recursos geridos</span>
-          <span class="painel-resumo__num">R$ 368 mil</span>
-          <span class="painel-resumo__sub">Recursos públicos de Mato Grosso</span>
-        </div>
-        <div class="painel-resumo__item">
-          <span class="painel-resumo__rot">Convênios oficiais</span>
-          <span class="painel-resumo__num">01</span>
-          <span class="painel-resumo__sub">0 vigentes · 1 encerrado</span>
-        </div>
-        <div class="painel-resumo__item">
-          <span class="painel-resumo__rot">Órgãos parceiros</span>
-          <span class="painel-resumo__num">01</span>
-          <span class="painel-resumo__sub">FUNDED-MT</span>
-        </div>
-        <div class="painel-resumo__item">
-          <span class="painel-resumo__rot">Situação cadastral</span>
-          <span class="painel-resumo__num">Ativa</span>
-          <span class="painel-resumo__sub">CNPJ 07.898.945/0001-11</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABAS (atalhos para as seções) -->
+    <!-- ABAS: cada uma mostra só a sua seção; "Tudo na página" mostra todas -->
     <nav class="transp-abas" aria-label="Seções da transparência">
       <div class="container transp-abas__lista">
-        <a href="#conteudo" class="transp-abas__link">Tudo na página</a>
-        <a href="#recursos" class="transp-abas__link">Convênios &amp; Art. 23</a>
-        <a href="#declaracao" class="transp-abas__link">Declaração ativa</a>
-        <a href="#documentos" class="transp-abas__link">Documentos</a>
-        <a href="#gestao" class="transp-abas__link">Diretoria e gestão</a>
+        <a href="#tudo" class="transp-abas__link" aria-current="true"><svg aria-hidden="true"><use href="#ico-tudo"/></svg>Tudo na página</a>
+        <a href="#recursos" class="transp-abas__link"><svg aria-hidden="true"><use href="#ico-convenio"/></svg>Convênios &amp; Art. 23</a>
+        <a href="#declaracao" class="transp-abas__link"><svg aria-hidden="true"><use href="#ico-declaracao"/></svg>Declaração ativa</a>
+        <a href="#documentos" class="transp-abas__link"><svg aria-hidden="true"><use href="#ico-documento"/></svg>Documentos e alvará</a>
+        <a href="#gestao" class="transp-abas__link"><svg aria-hidden="true"><use href="#ico-pessoas"/></svg>Diretoria e gestão</a>
       </div>
     </nav>
 
-    <!-- 1. RECURSOS PÚBLICOS -->
-    <section class="secao" id="recursos">
+    <!-- 1. CONVÊNIOS E ART. 23 -->
+    <section class="secao" id="recursos" data-secao>
       <div class="container">
         <div class="secao__cabecalho">
-          <div>
+          <div class="transp-intro">
             <span class="secao__rotulo">Recursos públicos</span>
             <h2 class="secao__titulo">Captação de recursos por órgão (Art. 23)</h2>
+            <p>Parcerias da FMTTM com o Estado de Mato Grosso. Abra o <strong>Art. 23</strong> de cada uma para ver objeto, valores, prestação de contas e remunerações pagas.</p>
           </div>
-          <span class="atualizacao-faixa">Atualizado em <strong>&nbsp;27 OUT 2026</strong></span>
+          <span class="atualizacao-faixa">Atualizado em <strong>21 DEZ 2026</strong></span>
         </div>
 
         <div class="recursos-indicadores">
-          <div class="recursos-indicadores__item">
-            <span class="painel-resumo__rot">Total geral publicado</span>
-            <span class="recursos-indicadores__num" id="rec-total-geral">R$ 0,00</span>
+          <div class="recursos-indicadores__item recursos-indicadores__item--destaque">
+            <span class="recursos-indicadores__rot">Total geral publicado</span>
+            <span class="recursos-indicadores__num" id="rec-total-geral">—</span>
+            <span class="recursos-indicadores__sub">Acumulado em todos os anos</span>
           </div>
           <div class="recursos-indicadores__item">
-            <span class="painel-resumo__rot">Captação em <span class="rec-ano-rot">—</span></span>
-            <span class="recursos-indicadores__num" id="rec-total-ano">R$ 0,00</span>
+            <span class="recursos-indicadores__rot" id="rec-ano-rot">Captação</span>
+            <span class="recursos-indicadores__num" id="rec-total-ano">—</span>
+            <span class="recursos-indicadores__sub">Recursos aprovados no período selecionado</span>
           </div>
           <div class="recursos-indicadores__item">
-            <span class="painel-resumo__rot">Órgãos parceiros</span>
-            <span class="recursos-indicadores__num" id="rec-orgaos">0</span>
+            <span class="recursos-indicadores__rot">Órgãos parceiros</span>
+            <span class="recursos-indicadores__num" id="rec-orgaos">—</span>
+            <span class="recursos-indicadores__sub">Órgãos concedentes atendidos</span>
           </div>
         </div>
 
@@ -133,104 +150,112 @@
           <div class="filtro-ano__botoes" id="filtro-ano"></div>
         </div>
 
-        <div class="orgaos-lista" id="orgaos-lista"></div>
+        <div class="orgaos-lista" id="orgaos-lista" aria-live="polite"></div>
+        <noscript><p>Ative o JavaScript do navegador para ver a lista de convênios, ou peça os dados por fedmt@cbtm.org.br.</p></noscript>
 
-        <p class="recursos-nota">Dados conforme o Relatório Geral de Convênios do Estado de Mato Grosso. Constam apenas convênios publicados (vigentes e encerrados).</p>
+        <p class="recursos-nota">Os totais somam as parcerias vigentes, as encerradas e os projetos já aprovados pelo Estado, ainda que o termo esteja em fase de assinatura.</p>
       </div>
     </section>
 
     <!-- 2. DECLARAÇÃO DE TRANSPARÊNCIA ATIVA -->
-    <section class="secao secao--alt" id="declaracao">
+    <section class="secao secao--alt" id="declaracao" data-secao>
       <div class="container">
         <div class="secao__cabecalho">
-          <div>
+          <div class="transp-intro">
             <span class="secao__rotulo">Documento oficial</span>
             <h2 class="secao__titulo">Declaração de Transparência Ativa</h2>
+            <p>Compromisso da Federação com a divulgação dos dados das parcerias celebradas com o Estado.</p>
           </div>
         </div>
 
-        <article class="declaracao">
-          <h3 class="declaracao__titulo">Declaração de Transparência Ativa</h3>
+        <div class="declaracao-grid">
+          <article class="declaracao">
+            <header class="declaracao__topo">
+              <span class="transp-icone"><svg aria-hidden="true"><use href="#ico-declaracao"/></svg></span>
+              <div>
+                <h3 class="declaracao__titulo">Declaração de Transparência Ativa</h3>
+                <span class="declaracao__norma">Instrução Normativa Conjunta nº 002/2026/SEFAZ/CGE · Arts. 22 e 23</span>
+              </div>
+            </header>
 
-          <dl class="declaracao__campos">
-            <div>
-              <dt>Prazo de divulgação</dt>
-              <dd>Até 10 dias após a publicação do extrato no DOE</dd>
+            <div class="declaracao__corpo">
+              <p>A <strong>Federação Matogrossense de Tênis de Mesa (FMTTM)</strong>, associação privada sem fins lucrativos inscrita no CNPJ sob o nº 07.898.945/0001-11, por meio de seu Presidente, declara ter ciência e dar integral cumprimento às obrigações relativas à transparência ativa.</p>
+              <p>A FMTTM divulga, em seu sítio eletrônico oficial e em seu perfil no Instagram (<a href="https://www.instagram.com/tenisdemesa.mt/" target="_blank" rel="noopener">@tenisdemesa.mt</a>), as informações de todos os convênios e parcerias celebrados com o Estado de Mato Grosso: número do instrumento, órgão concedente, objeto, valor, situação e prestação de contas.</p>
             </div>
-            <div>
-              <dt>Permanência mínima</dt>
-              <dd>180 dias após a entrega da prestação de contas final</dd>
-            </div>
-            <div>
-              <dt>Remunerações de equipe</dt>
-              <dd>Discriminação detalhada conforme o Art. 23</dd>
-            </div>
-          </dl>
 
-          <div class="declaracao__corpo">
-            <p>A <strong>Federação Matogrossense de Tênis de Mesa (FMTTM)</strong>, associação privada sem fins lucrativos inscrita no CNPJ sob o nº 07.898.945/0001-11, por meio de seu Presidente, declara ter ciência e dar integral cumprimento às obrigações relativas à transparência ativa.</p>
-            <p>A FMTTM divulga, em seu sítio eletrônico oficial e em seu perfil no Instagram (<a href="https://www.instagram.com/tenisdemesamt/" target="_blank" rel="noopener">@tenisdemesamt</a>), as informações de todos os convênios e parcerias celebrados com o Estado de Mato Grosso: número do instrumento, órgão concedente, objeto, valor, situação e prestação de contas.</p>
-          </div>
+            <dl class="declaracao__campos">
+              <div><dt>Prazo de divulgação</dt><dd>Até 10 dias após a publicação do extrato no DOE</dd></div>
+              <div><dt>Permanência mínima</dt><dd>180 dias após a entrega da prestação de contas final</dd></div>
+              <div><dt>Remunerações de equipe</dt><dd>Discriminação detalhada conforme o Art. 23</dd></div>
+            </dl>
 
-          <div class="declaracao__base">
-            <span class="declaracao__base-rot">Fundamentação legal</span>
+            <div class="declaracao__assinatura">
+              <span class="declaracao__nome">André Valente do Couto</span>
+              <span class="declaracao__cargo">Presidente · FMTTM · CNPJ 07.898.945/0001-11</span>
+            </div>
+          </article>
+
+          <aside class="declaracao__base">
+            <h3 class="declaracao__base-rot">Fundamentação legal</h3>
             <ul>
               <li>Arts. 22 e 23 da IN Conjunta SEPLAN/SEFAZ/CGE nº 001/2016, alterada pela IN Conjunta nº 002/2026/SEFAZ/CGE</li>
               <li>Lei Federal nº 13.019/2014 (Marco Regulatório das Organizações da Sociedade Civil)</li>
               <li>Lei Complementar nº 101/2000 (Lei de Responsabilidade Fiscal)</li>
               <li>Constituição Federal, art. 37</li>
             </ul>
-          </div>
-
-          <div class="declaracao__assinatura">
-            <span class="declaracao__nome">André Valente do Couto</span>
-            <span class="declaracao__cargo">Presidente · FMTTM</span>
-          </div>
-        </article>
+          </aside>
+        </div>
       </div>
     </section>
 
     <!-- 3. DOCUMENTOS INSTITUCIONAIS -->
-    <section class="secao" id="documentos">
+    <section class="secao" id="documentos" data-secao>
       <div class="container">
         <div class="secao__cabecalho">
-          <div>
+          <div class="transp-intro">
             <span class="secao__rotulo">Habilitação jurídica</span>
             <h2 class="secao__titulo">Documentos institucionais e dados cadastrais</h2>
+            <p>Documentos de constituição, regularidade e contas da entidade. Atas, relatórios e regulamentos completos estão em <a href="governanca.html">Governança</a>.</p>
           </div>
         </div>
 
-        <div class="demonstrativos-grid">
-          <a href="assets/docs/institucional/estatuto-fmttm.pdf" class="demonstrativo-card" target="_blank" rel="noopener">
-            <span class="demonstrativo-card__ano">Estatuto</span>
-            <span class="demonstrativo-card__titulo">Estatuto Social da FMTTM</span>
-            <span class="demonstrativo-card__meta"><span>PDF · 2 MB</span><span>Baixar PDF ↓</span></span>
-          </a>
-          <div class="demonstrativo-card">
-            <span class="demonstrativo-card__ano">Ata AGO</span>
-            <span class="demonstrativo-card__titulo">Ata da Assembleia Geral Ordinária de 10/01/2025 (eleição da diretoria)</span>
-            <span class="demonstrativo-card__meta"><span>Registrada em cartório</span><span><span class="badge badge--vigente">Registrada</span></span></span>
-          </div>
-          <div class="demonstrativo-card">
-            <span class="demonstrativo-card__ano">CNPJ</span>
-            <span class="demonstrativo-card__titulo">CNPJ e regularidade cadastral</span>
-            <span class="demonstrativo-card__meta"><span>Receita Federal</span><span><span class="badge badge--vigente">Ativa</span></span></span>
-          </div>
-          <a href="assets/docs/institucional/balancete-2024.pdf" class="demonstrativo-card" target="_blank" rel="noopener">
-            <span class="demonstrativo-card__ano">2024</span>
-            <span class="demonstrativo-card__titulo">Balancete do exercício 2024</span>
-            <span class="demonstrativo-card__meta"><span>PDF · assinado</span><span>Baixar PDF ↓</span></span>
-          </a>
-          <div class="demonstrativo-card demonstrativo-card--pendente">
-            <span class="demonstrativo-card__ano">2025</span>
-            <span class="demonstrativo-card__titulo">Balanço Patrimonial e DRE</span>
-            <span class="demonstrativo-card__meta"><span>PDF</span><span>Em breve</span></span>
-          </div>
-          <div class="demonstrativo-card demonstrativo-card--pendente">
-            <span class="demonstrativo-card__ano">Alvará</span>
-            <span class="demonstrativo-card__titulo">Alvará de Localização e Funcionamento</span>
-            <span class="demonstrativo-card__meta"><span>PDF</span><span>Em breve</span></span>
-          </div>
+        <div class="transp-docs">
+          <article class="transp-doc">
+            <span class="transp-icone"><svg aria-hidden="true"><use href="#ico-estatuto"/></svg></span>
+            <h3>Estatuto Social</h3>
+            <p>Finalidades, organização e regras de funcionamento da FMTTM.</p>
+            <footer><span class="transp-doc__status">PDF · 2 MB</span><a class="transp-doc__botao" href="assets/docs/institucional/estatuto-fmttm.pdf" target="_blank" rel="noopener" aria-label="Baixar o PDF do Estatuto Social">Baixar PDF</a></footer>
+          </article>
+          <article class="transp-doc">
+            <span class="transp-icone"><svg aria-hidden="true"><use href="#ico-pessoas"/></svg></span>
+            <h3>Ata de eleição da diretoria</h3>
+            <p>Assembleia Geral Ordinária de 10/01/2025, registrada em cartório.</p>
+            <footer><span class="transp-doc__status">Registrada</span><a class="transp-doc__botao" href="assets/docs/atas/ata-01-2025-assembleia-geral-ordinaria.pdf" target="_blank" rel="noopener" aria-label="Baixar o PDF da ata de eleição da diretoria">Baixar PDF</a></footer>
+          </article>
+          <article class="transp-doc">
+            <span class="transp-icone"><svg aria-hidden="true"><use href="#ico-documento"/></svg></span>
+            <h3>CNPJ e regularidade cadastral</h3>
+            <p>Inscrição 07.898.945/0001-11 na Receita Federal.</p>
+            <footer><span class="transp-doc__status">Receita Federal</span><span class="badge badge--vigente">Ativa</span></footer>
+          </article>
+          <article class="transp-doc">
+            <span class="transp-icone"><svg aria-hidden="true"><use href="#ico-financeiro"/></svg></span>
+            <h3>Balancete do exercício 2024</h3>
+            <p>Demonstrativo contábil assinado do exercício de 2024.</p>
+            <footer><span class="transp-doc__status">Assinado</span><a class="transp-doc__botao" href="assets/docs/institucional/balancete-2024.pdf" target="_blank" rel="noopener" aria-label="Baixar o PDF do balancete de 2024">Baixar PDF</a></footer>
+          </article>
+          <article class="transp-doc transp-doc--pendente">
+            <span class="transp-icone"><svg aria-hidden="true"><use href="#ico-financeiro"/></svg></span>
+            <h3>Balanço Patrimonial e DRE 2025</h3>
+            <p>Demonstrações contábeis do exercício de 2025.</p>
+            <footer><span class="transp-doc__status">Em breve</span></footer>
+          </article>
+          <article class="transp-doc transp-doc--pendente">
+            <span class="transp-icone"><svg aria-hidden="true"><use href="#ico-alvara"/></svg></span>
+            <h3>Alvará de Localização e Funcionamento</h3>
+            <p>Licença municipal da sede da Federação.</p>
+            <footer><span class="transp-doc__status">Em breve</span></footer>
+          </article>
         </div>
 
         <div class="ficha">
@@ -251,29 +276,41 @@
       </div>
     </section>
 
-    <!-- 4. GOVERNANÇA -->
-    <section class="secao secao--alt" id="gestao" style="padding-bottom: var(--s-16);">
+    <!-- 4. DIRETORIA E GESTÃO -->
+    <section class="secao secao--alt" id="gestao" data-secao>
       <div class="container">
         <div class="secao__cabecalho">
-          <div>
+          <div class="transp-intro">
             <span class="secao__rotulo">Governança institucional</span>
             <h2 class="secao__titulo">Diretoria executiva e conselho fiscal</h2>
+            <p>Diretoria eleita na Assembleia Geral Ordinária de 10/01/2025, com ata registrada em cartório. O atual vice-presidente assumiu em 21/12/2026.</p>
           </div>
         </div>
 
         <div class="recursos-indicadores">
-          <div class="recursos-indicadores__item">
-            <span class="painel-resumo__rot">Diretoria executiva</span>
-            <span class="recursos-indicadores__num">03</span>
+          <div class="recursos-indicadores__item recursos-indicadores__item--icone">
+            <span class="transp-icone"><svg aria-hidden="true"><use href="#ico-pessoas"/></svg></span>
+            <div>
+              <span class="recursos-indicadores__rot">Diretoria executiva</span>
+              <span class="recursos-indicadores__num">3 membros</span>
+              <span class="recursos-indicadores__sub">Presidente, vice-presidente e diretora financeira</span>
+            </div>
           </div>
-          <div class="recursos-indicadores__item">
-            <span class="painel-resumo__rot">Conselho fiscal</span>
-            <span class="recursos-indicadores__num">03</span>
+          <div class="recursos-indicadores__item recursos-indicadores__item--icone">
+            <span class="transp-icone"><svg aria-hidden="true"><use href="#ico-declaracao"/></svg></span>
+            <div>
+              <span class="recursos-indicadores__rot">Conselho fiscal</span>
+              <span class="recursos-indicadores__num">3 membros</span>
+              <span class="recursos-indicadores__sub">Fiscalização das contas da entidade</span>
+            </div>
           </div>
-          <div class="recursos-indicadores__item">
-            <span class="painel-resumo__rot">Mandato vigente</span>
-            <span class="recursos-indicadores__num">2025–2028</span>
-            <span class="painel-resumo__sub">Ata registrada em cartório</span>
+          <div class="recursos-indicadores__item recursos-indicadores__item--icone">
+            <span class="transp-icone"><svg aria-hidden="true"><use href="#ico-calendario"/></svg></span>
+            <div>
+              <span class="recursos-indicadores__rot">Mandato vigente</span>
+              <span class="recursos-indicadores__num">2025–2028</span>
+              <span class="recursos-indicadores__sub">Ata registrada em cartório</span>
+            </div>
           </div>
         </div>
 
@@ -343,79 +380,231 @@
       </div>
       <div class="site-footer__base">
         <span>© 2026 FMTTM · Todos os direitos reservados</span>
-        <span>Última atualização · 23 OUT 2026</span>
+        <span>Última atualização · 21 DEZ 2026</span>
       </div>
     </div>
   </footer>
 
   <script>
-    // Convênios publicados (Relatório Geral de Convênios do Estado de MT).
-    // Para incluir um novo: acrescente um objeto aqui; ano = ano do número do convênio.
+    // Parcerias com o Estado. Para incluir uma nova, copie um objeto e troque os dados.
+    // situacao: 'Aprovado' (termo ainda não assinado), 'Em execução' ou 'Encerrado'. Todas somam nos totais.
+    // Campo ainda desconhecido: use null, e a ficha mostra "A divulgar". Nunca publicar CPF nem nome de prestador.
     const CONVENIOS = [
-      { orgao: 'FUNDED', orgaoNome: 'Fundo de Desenvolvimento Desportivo', numero: '1841-2025', acao: '2882', ano: 2025, situacao: 'Encerrado', valor: 368279.97 }
+      {
+        numero: '1341-2026', tipo: 'Termo de Fomento', processo: 'SECEL-PRO-2026/07793', orgao: 'FUNDED', ano: 2026,
+        nome: 'Calendário de Eventos 2027', situacao: 'Aprovado', valor: 500670.23,
+        aviso: 'Projeto aprovado pela SECEL-MT no valor integral, com termo em fase de assinatura. As datas e as remunerações abaixo são as previstas no plano de trabalho.',
+        concedente: 'SECEL-MT, por meio do FUNDED-MT', parlamentar: 'Não se aplica: recurso próprio da Secretaria',
+        assinatura: null, publicacao: null,
+        objeto: 'Realização do Calendário de Eventos da Federação de Tênis de Mesa: quatro etapas da Copa Mato Grosso 2027 e a Copa Brasil, Etapa Cuiabá, com o registro anual de 118 atletas e 12 clubes na CBTM.',
+        liberado: null, inicio: '30/12/2026 (previsto)', fim: '07/12/2027 (previsto)',
+        contas: { previsao: '06/03/2028 (prevista)', apresentacao: null, analise: null, resultado: null },
+        dirigentesTitulo: 'Remuneração de administradores e dirigentes (prevista)',
+        dirigentes: [['Presidente, na função de coordenador geral', '15 diárias', 10800]],
+        equipeTitulo: 'Remuneração da equipe de trabalho (prevista)',
+        equipe: [
+          ['Coordenador de arbitragem', '1 pessoa', 8550],
+          ['Coordenadores técnicos', '3 pessoas', 27000],
+          ['Coordenadores operacionais', '3 pessoas', 25650],
+          ['Árbitros', '20 pessoas', 89790],
+          ['Auxiliares', '6 pessoas', 37800],
+          ['Staffs', '8 pessoas', 34838.40]
+        ]
+      },
+      {
+        numero: '1841-2025', tipo: 'Termo de Fomento', processo: 'SECEL-PRO-2025/09087', orgao: 'FUNDED', ano: 2025,
+        nome: 'Copa Brasil de Tênis de Mesa, Etapa Cuiabá 2025', situacao: 'Encerrado', valor: 368279.97,
+        concedente: 'SECEL-MT, por meio do FUNDED-MT', parlamentar: 'Não se aplica: recurso próprio da Secretaria',
+        assinatura: '19/11/2025', publicacao: '21/11/2025 · DOE nº 29.120, p. 69',
+        objeto: 'Realização da Copa Brasil de Tênis de Mesa, Etapa Cuiabá 2025, de 21 a 23/11/2025, em Cuiabá/MT.',
+        liberado: 368279.97, inicio: '19/11/2025', fim: '31/03/2026',
+        contas: { previsao: '29/06/2026', apresentacao: '08/09/2026 · Ofício nº 013/2026', analise: 'Até 150 dias, prorrogáveis (Lei nº 13.019/2014, art. 71)', resultado: null },
+        execucao: { executado: 365084.85, rendimentos: 671.10, devolvido: 3866.22 },
+        naturezas: [
+          ['Material de consumo', '3390.30', 62494],
+          ['Serviços de terceiros, pessoa física', '3390.36', 22365.84],
+          ['Serviços de terceiros, pessoa jurídica', '3390.39', 280225.01]
+        ],
+        dirigentesTitulo: 'Remuneração de administradores e dirigentes',
+        dirigentes: [
+          ['Presidente, na função de coordenador geral', '4 diárias', 3195.12],
+          ['Vice-presidente à época, na função de coordenador técnico', '4 diárias', 3195.12]
+        ],
+        equipeTitulo: 'Remuneração da equipe de trabalho',
+        equipe: [
+          ['Coordenador de instalações da FMTTM', '1 pessoa', 3195.12],
+          ['Auxiliares técnicos e operacionais da FMTTM', '4 pessoas', 12780.48],
+          ['Coordenador geral da CBTM', '1 pessoa', 3195.12],
+          ['Coordenador técnico da CBTM', '1 pessoa', 2765.84],
+          ['Coordenador de arbitragem da CBTM', '1 pessoa', 3058.52],
+          ['Coordenador de instalações da CBTM', '1 pessoa', 3195.12],
+          ['Árbitros oficiais da CBTM', '20 pessoas', 60976],
+          ['Staff de limpeza e apoio', '10 pessoas', 22292.80],
+          ['Cerimonialista', '1 pessoa', 2396.34],
+          ['Fisioterapeuta', '1 pessoa', 2454.87]
+        ]
+      }
     ];
     const ORGAOS = [
-      { sigla: 'FUNDED', nome: 'Fundo de Desenvolvimento Desportivo · FUNDED-MT' }
+      { sigla: 'FUNDED', nome: 'Fundo de Desenvolvimento Desportivo · SECEL-MT' }
     ];
 
     (function () {
+      const $ = id => document.getElementById(id);
       const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-      const anos = [...new Set(CONVENIOS.map(c => c.ano))].sort();
-      const botoes = document.getElementById('filtro-ano');
-      const lista = document.getElementById('orgaos-lista');
-      let anoAtual = anos[anos.length - 1];
+      const soma = l => l.reduce((s, c) => s + c.valor, 0);
+      const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+      const quantos = s => CONVENIOS.filter(c => c.situacao === s).length;
+      const BADGE = { 'Aprovado': 'badge--aberto', 'Em execução': 'badge--vigente', 'Encerrado': 'badge--encerrado' };
+      const abertos = new Set();
+      let filtro = 'Todos';
 
-      document.getElementById('rec-total-geral').textContent = brl(CONVENIOS.reduce((s, c) => s + c.valor, 0));
-      document.getElementById('rec-orgaos').textContent = ORGAOS.length;
+      // Resumo do topo e totais gerais
+      $('res-total').textContent = `R$ ${Math.round(soma(CONVENIOS) / 1000).toLocaleString('pt-BR')} mil`;
+      $('res-convenios').textContent = CONVENIOS.length;
+      $('res-situacao').textContent = [
+        [quantos('Aprovado'), 'aprovado', 'aprovados'], [quantos('Em execução'), 'vigente', 'vigentes'], [quantos('Encerrado'), 'encerrado', 'encerrados']
+      ].filter(s => s[0]).map(s => plural(...s)).join(' · ');
+      $('rec-total-geral').textContent = brl(soma(CONVENIOS));
+      $('rec-orgaos').textContent = ORGAOS.length;
 
-      anos.forEach(ano => {
+      // Filtro por ano
+      ['Todos', ...[...new Set(CONVENIOS.map(c => c.ano))].sort((a, b) => b - a)].forEach(ano => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'filtro-ano__btn';
         b.textContent = ano;
-        b.addEventListener('click', () => { anoAtual = ano; render(); });
-        botoes.appendChild(b);
+        b.addEventListener('click', () => { filtro = ano; render(); });
+        $('filtro-ano').appendChild(b);
       });
 
-      function render() {
-        botoes.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.textContent === anoAtual)));
-        document.querySelectorAll('.rec-ano-rot').forEach(e => e.textContent = anoAtual);
-        const doAno = CONVENIOS.filter(c => c.ano === anoAtual);
-        document.getElementById('rec-total-ano').textContent = brl(doAno.reduce((s, c) => s + c.valor, 0));
+      const campo = (rot, v, cls = '') => `<div class="${cls}"><dt>${rot}</dt><dd>${v == null ? '<span class="a-divulgar">A divulgar</span>' : typeof v === 'number' ? brl(v) : v}</dd></div>`;
+      const tabela = (titulo, linhas) => `
+        <table class="art23__tabela">
+          <caption>${titulo}</caption>
+          <tbody>${linhas.map(l => `<tr><th scope="row">${l[0]}</th><td>${l[1]}</td><td>${brl(l[2])}</td></tr>`).join('')}</tbody>
+          <tfoot><tr><th scope="row" colspan="2">Total</th><td>${brl(linhas.reduce((s, l) => s + l[2], 0))}</td></tr></tfoot>
+        </table>`;
 
-        lista.innerHTML = ORGAOS.map(o => {
-          const doOrgao = doAno.filter(c => c.orgao === o.sigla);
-          const totalAno = doOrgao.reduce((s, c) => s + c.valor, 0);
-          const acumulado = CONVENIOS.filter(c => c.orgao === o.sigla).reduce((s, c) => s + c.valor, 0);
-          const itens = doOrgao.length
-            ? doOrgao.map(c => `
-              <li class="convenio-item">
-                <div class="convenio-item__info">
-                  <span class="convenio-item__nome">Convênio nº ${c.numero}</span>
-                  <span class="convenio-item__meta">Ação ${c.acao} · Art. 23 · Publicado</span>
-                </div>
-                <span class="badge ${c.situacao === 'Encerrado' ? 'badge--encerrado' : 'badge--vigente'}">${c.situacao === 'Encerrado' ? 'Encerrado' : 'Em execução'}</span>
-                <span class="convenio-item__valor">${brl(c.valor)}</span>
-              </li>`).join('')
-            : '<li class="convenio-item convenio-item--vazio">Nenhum convênio formalizado neste ano com este órgão.</li>';
+      const ficha = c => `
+        <div class="art23__topo"><h4>Informações do Art. 23 · IN nº 002/2026</h4><span>${c.situacao === 'Aprovado' ? 'Aprovado, termo a assinar' : 'Publicado'}</span></div>
+        ${c.aviso ? `<p class="art23__aviso">${c.aviso}</p>` : ''}
+        <dl class="art23__campos">
+          ${campo('Instrumento', `${c.tipo} nº ${c.numero}`)}
+          ${campo('Processo', c.processo)}
+          ${campo('Órgão público concedente', c.concedente)}
+          ${campo('Parlamentar (emenda)', c.parlamentar)}
+          ${campo('Organização da sociedade civil', 'Federação Matogrossense de Tênis de Mesa')}
+          ${campo('CNPJ da OSC', '07.898.945/0001-11')}
+          ${campo('Data de assinatura', c.assinatura)}
+          ${campo('Publicação do extrato', c.publicacao)}
+          ${campo('Descrição do objeto', c.objeto, 'art23__largo')}
+          ${campo('Valor global da parceria', c.valor)}
+          ${campo('Valor efetivamente liberado', c.liberado)}
+          ${campo('Início da vigência', c.inicio)}
+          ${campo('Fim da vigência', c.fim)}
+        </dl>
+        <h5>Situação da prestação de contas</h5>
+        <dl class="art23__campos">
+          ${campo('Data prevista para apresentação', c.contas.previsao)}
+          ${campo('Data da apresentação', c.contas.apresentacao)}
+          ${campo('Prazo de análise pela Administração', c.contas.analise)}
+          ${campo('Resultado conclusivo', c.contas.resultado)}
+        </dl>
+        ${c.execucao ? `
+        <h5>Execução financeira</h5>
+        <dl class="art23__campos">
+          ${campo('Valor executado', c.execucao.executado)}
+          ${campo('Rendimentos da aplicação', c.execucao.rendimentos)}
+          ${campo('Devolvido ao Estado (saldo e rendimentos)', c.execucao.devolvido)}
+        </dl>
+        ${tabela('Despesas por natureza', c.naturezas)}` : ''}
+        <h5>${c.situacao === 'Aprovado' ? 'Remunerações previstas com recursos da parceria' : 'Valores pagos com recursos da parceria'}</h5>
+        ${tabela(c.dirigentesTitulo, c.dirigentes)}
+        ${tabela(c.equipeTitulo, c.equipe)}
+        <p class="art23__nota">Arts. 22 e 23 da IN Conjunta SEPLAN/SEFAZ/CGE nº 001/2016, com redação da IN nº 002/2026/SEFAZ/CGE. Os campos “A divulgar” serão preenchidos quando a informação existir.</p>`;
+
+      const linha = c => {
+        const aberto = abertos.has(c.numero);
+        const pct = c.execucao ? c.execucao.executado / c.valor * 100 : 0;
+        return `
+          <li class="convenio">
+            <div class="convenio__linha">
+              <div class="convenio__info">
+                <span class="convenio__nome">${c.nome}</span>
+                <span class="convenio__meta">${c.tipo} nº ${c.numero}</span>
+                <span class="convenio__selos"><span class="badge ${BADGE[c.situacao]}">${c.situacao}</span>${c.situacao === 'Aprovado' ? '' : '<span class="badge badge--confirmado">Art. 23 · Publicado</span>'}</span>
+              </div>
+              <span class="convenio__valor">${brl(c.valor)}</span>
+              <button type="button" class="convenio__botao" data-numero="${c.numero}" aria-expanded="${aberto}" aria-controls="art23-${c.numero}" aria-label="Art. 23: ${c.nome}"><span>${aberto ? 'Fechar' : 'Art. 23'}</span></button>
+            </div>
+            ${c.execucao ? `<div class="convenio__barra"><span style="width:${pct}%"></span></div><span class="convenio__barra-rot">${pct.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}% do valor executado</span>` : ''}
+            <div class="art23" id="art23-${c.numero}"${aberto ? '' : ' hidden'}>${ficha(c)}</div>
+          </li>`;
+      };
+
+      function render() {
+        const noAno = c => filtro === 'Todos' || c.ano === filtro;
+        $('filtro-ano').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.textContent === String(filtro))));
+        $('rec-ano-rot').textContent = filtro === 'Todos' ? 'Captação em todos os anos' : `Captação em ${filtro}`;
+        $('rec-total-ano').textContent = brl(soma(CONVENIOS.filter(noAno)));
+
+        $('orgaos-lista').innerHTML = ORGAOS.map(o => {
+          const itens = CONVENIOS.filter(c => c.orgao === o.sigla && noAno(c));
           return `
-            <article class="orgao-bloco">
-              <header class="orgao-bloco__topo">
-                <div>
-                  <span class="orgao-bloco__sigla">${o.sigla}</span>
-                  <span class="orgao-bloco__nome">${o.nome}</span>
-                  <span class="orgao-bloco__qtd">${doOrgao.length} convênio${doOrgao.length === 1 ? '' : 's'} publicado${doOrgao.length === 1 ? '' : 's'} em ${anoAtual}</span>
+            <article class="orgao">
+              <header class="orgao__topo">
+                <span class="transp-icone transp-icone--verde"><svg aria-hidden="true"><use href="#ico-trofeu"/></svg></span>
+                <div class="orgao__id">
+                  <h3>${o.sigla} <small>${plural(itens.length, 'convênio', 'convênios')}</small></h3>
+                  <span>${o.nome}</span>
                 </div>
-                <dl class="orgao-bloco__totais">
-                  <div><dt>Total ${anoAtual}</dt><dd>${brl(totalAno)}</dd></div>
-                  <div><dt>Acumulado (todos os anos)</dt><dd>${brl(acumulado)}</dd></div>
-                </dl>
+                <div class="orgao__total"><span>${filtro === 'Todos' ? 'Total' : `Total ${filtro}`}</span><strong>${brl(soma(itens))}</strong></div>
               </header>
-              <ul class="orgao-bloco__lista">${itens}</ul>
+              <ul class="orgao__lista">${itens.map(linha).join('') || '<li class="convenio">Nenhum convênio neste ano com este órgão.</li>'}</ul>
+              <footer class="orgao__rodape"><span>Total acumulado (todos os anos)</span><strong>${brl(soma(CONVENIOS.filter(c => c.orgao === o.sigla)))}</strong></footer>
             </article>`;
         }).join('');
       }
+
+      // Abre e fecha a ficha do Art. 23 sem redesenhar a lista (mantém o foco no botão)
+      $('orgaos-lista').addEventListener('click', e => {
+        const b = e.target.closest('.convenio__botao');
+        if (!b) return;
+        const abrir = b.getAttribute('aria-expanded') !== 'true';
+        abertos[abrir ? 'add' : 'delete'](b.dataset.numero);
+        b.setAttribute('aria-expanded', String(abrir));
+        b.firstElementChild.textContent = abrir ? 'Fechar' : 'Art. 23';
+        document.getElementById(b.getAttribute('aria-controls')).hidden = !abrir;
+      });
       render();
+
+      // Abas: mostram uma seção por vez. O endereço (#recursos etc.) abre direto na aba.
+      const abas = document.querySelector('.transp-abas');
+      const links = [...abas.querySelectorAll('a')];
+      const secoes = [...document.querySelectorAll('[data-secao]')];
+      const cabecalho = document.querySelector('.site-header');
+      const medir = () => document.documentElement.style.setProperty('--altura-topo', cabecalho.offsetHeight + 'px');
+      medir();
+      window.addEventListener('resize', medir);
+
+      function abrirAba(id) {
+        const alvo = secoes.some(s => s.id === id) ? id : 'tudo';
+        secoes.forEach(s => { s.hidden = alvo !== 'tudo' && s.id !== alvo; });
+        links.forEach(a => {
+          if (a.hash === '#' + alvo) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      }
+      links.forEach(a => a.addEventListener('click', e => {
+        e.preventDefault();
+        history.replaceState(null, '', a.hash === '#tudo' ? location.pathname + location.search : a.hash);
+        abrirAba(a.hash.slice(1));
+        const y = abas.previousElementSibling.getBoundingClientRect().bottom + window.scrollY - cabecalho.offsetHeight;
+        if (window.scrollY > y) window.scrollTo({ top: y });
+      }));
+      window.addEventListener('hashchange', () => abrirAba(location.hash.slice(1)));
+      abrirAba(location.hash.slice(1));
     })();
   </script>
   <script src="assets/js/animacoes.js?v=3" defer></script>
