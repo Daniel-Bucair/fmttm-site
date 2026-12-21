@@ -13,10 +13,29 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/layout.css?v=9">
-  <link rel="stylesheet" href="assets/css/governanca.css?v=5">
+  <link rel="stylesheet" href="assets/css/governanca.css?v=6">
   <link rel="stylesheet" href="assets/css/animacoes.css">
 </head>
 <body>
+
+  <!-- Ícones dos documentos: um <symbol> por tipo, usado nos cartões com <use href="#ico-..."> -->
+  <svg width="0" height="0" style="position: absolute;" aria-hidden="true" focusable="false">
+    <symbol id="ico-estatuto" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5z"/><path d="M5.5 12.5v5M10 12.5v5M14 12.5v5M18.5 12.5v5M3.5 20.5h17"/></symbol>
+    <symbol id="ico-justica" viewBox="0 0 24 24"><path d="M12 3.5v17M8 20.5h8M5 6.5h14"/><path d="M5.5 6.5 2.5 14h6zM18.5 6.5l-3 7.5h6z"/><path d="M2.5 14a3 3 0 0 0 6 0M15.5 14a3 3 0 0 0 6 0"/></symbol>
+    <symbol id="ico-raquete" viewBox="0 0 24 24"><g transform="rotate(-40 11 11)"><path d="M7.3 14.5A6.5 6.5 0 1 1 14.7 14.5L13 17v4.5a.8.8 0 0 1-.8.8H9.8a.8.8 0 0 1-.8-.8V17z" fill="currentColor"/></g><circle cx="19" cy="6" r="1.9"/></symbol>
+    <symbol id="ico-checklist" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="16.5" rx="1.5"/><path d="M9 2.8h6v3.4H9z"/><path d="m7.5 11 1.3 1.3 2.2-2.4M13.5 11.2h3M7.5 16.2l1.3 1.3 2.2-2.4M13.5 16.4h3"/></symbol>
+    <symbol id="ico-apito" viewBox="0 0 24 24"><circle cx="8.5" cy="14.5" r="5.5"/><path d="M8.5 9H21v4h-7.2"/><circle cx="8.5" cy="14.5" r="1.7"/><path d="M12 5.8V3.5M15.5 5.8l1-2M8.5 5.8l-1-2"/></symbol>
+    <symbol id="ico-transferencia" viewBox="0 0 24 24"><circle cx="7.5" cy="7" r="3"/><path d="M2 19.5v-1.5c0-3 2.2-5 5.5-5 1.7 0 3.1.5 4 1.4"/><path d="M13 9.5h8.5M18.5 6.5l3 3-3 3M22 17h-8.5M16.5 14l-3 3 3 3"/></symbol>
+    <symbol id="ico-preco" viewBox="0 0 24 24"><path d="M12.2 3.5H20a.8.8 0 0 1 .8.8v7.5L12 20.6a1.4 1.4 0 0 1-2 0L3.6 14.2a1.4 1.4 0 0 1 0-2z"/><circle cx="16.7" cy="7.5" r="1.3"/><path d="m8.5 12.7 3.2 3.2"/></symbol>
+    <symbol id="ico-medalha" viewBox="0 0 24 24"><path d="M8 3 11 9M16 3l-3 6M5 3h14"/><circle cx="12" cy="15" r="6"/><path d="m12 11.8 1 2.1 2.2.300-1.6 1.5.400 2.3-2-1.1-2 1.1.400-2.3-1.6-1.5 2.2-.300z"/></symbol>
+    <symbol id="ico-circular" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L17 19V5L7.5 9.5z"/><path d="M7.5 14.5 9 20.5h2.5l-1.3-4.7M19.8 9.5a4 4 0 0 1 0 5"/></symbol>
+    <symbol id="ico-assembleia" viewBox="0 0 24 24"><circle cx="12" cy="7" r="2.7"/><circle cx="5" cy="9.5" r="2"/><circle cx="19" cy="9.5" r="2"/><path d="M7 19.5v-2.5c0-2.7 2-4.5 5-4.5s5 1.8 5 4.5v2.5zM1.8 18v-1.8c0-1.8 1.2-2.9 3.2-2.9M22.2 18v-1.8c0-1.8-1.2-2.9-3.2-2.9"/></symbol>
+    <symbol id="ico-debate" viewBox="0 0 24 24"><path d="M3 4.5h11.5v8H8l-3 2.7v-2.7H3z"/><path d="M17.5 9H21v8h-2v2.7L16 17H9.5v-1.5M6 7.5h5.5M6 9.8h3.5"/></symbol>
+    <symbol id="ico-fiscal" viewBox="0 0 24 24"><path d="M17.5 9V6.5L14 3H5v17.5h6"/><path d="M8 8h4M8 11.5h2.5"/><circle cx="15.5" cy="15" r="3.7"/><path d="m18.2 17.7 3.3 3.3M13.9 15l1.2 1.2 2-2.2"/></symbol>
+    <symbol id="ico-administrativo" viewBox="0 0 24 24"><path d="M3.5 3.5v17h17"/><path d="M7 13.5h2.5v4H7zM12 9.5h2.5v8H12zM17 5.5h2.5v12H17z"/></symbol>
+    <symbol id="ico-financeiro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M15 9c-.4-1.2-1.5-1.8-3-1.8-1.7 0-3 .8-3 2.3 0 3.2 6.2 1.5 6.2 4.8 0 1.5-1.4 2.5-3.2 2.5s-3-.8-3.3-2.2M12 5.3v13.4"/></symbol>
+    <symbol id="ico-projeto" viewBox="0 0 24 24"><path d="M9 17.5c0-2-3-3.5-3-7.5a6 6 0 0 1 12 0c0 4-3 5.5-3 7.5zM9.5 20.5h5"/><path d="M12 17.5V12M9.8 10.2 12 12l2.2-1.8"/></symbol>
+  </svg>
 
   <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
@@ -174,7 +193,7 @@
         <div class="docs-lista">
 
           <a href="assets/docs/institucional/estatuto-fmttm.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-estatuto"/></svg><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">Estatuto Social da FMTTM</span>
               <span class="doc-card__meta">Documento digitalizado · 2 MB</span>
@@ -182,7 +201,7 @@
             <span class="doc-card__seta" aria-hidden="true">↓</span>
           </a>
           <a href="assets/docs/institucional/regimento-interno-tjd.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-justica"/></svg><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">Regimento Interno do TJD</span>
               <span class="doc-card__meta">Tribunal de Justiça Desportiva · digitalizado · 3,2 MB</span>
@@ -190,7 +209,7 @@
             <span class="doc-card__seta" aria-hidden="true">↓</span>
           </a>
           <a href="assets/docs/institucional/regulamento-de-competicoes.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-raquete"/></svg><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">Regulamento Geral de Competições</span>
               <span class="doc-card__meta">Atualizado em 23/10/2026 · assinado em 21/12/2026 · 546 KB</span>
@@ -198,7 +217,7 @@
             <span class="doc-card__seta" aria-hidden="true">↓</span>
           </a>
           <a href="assets/docs/institucional/caderno-de-encargos-2027.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-checklist"/></svg><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">Caderno de Encargos 2027</span>
               <span class="doc-card__meta">Regras e exigências para sediar eventos · assinado em 16/12/2026 · 699 KB</span>
@@ -206,7 +225,7 @@
             <span class="doc-card__seta" aria-hidden="true">↓</span>
           </a>
           <a href="assets/docs/regulamento-quadro-de-arbitragem-2025.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-apito"/></svg><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">Regulamento do Quadro de Arbitragem</span>
               <span class="doc-card__meta">Versão 2025 · assinado · 1,1 MB</span>
@@ -215,7 +234,7 @@
           </a>
 
           <a href="assets/docs/regulamento-transferencias-de-atletas-2025.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-transferencia"/></svg><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">Regulamento de Transferências de Atletas</span>
               <span class="doc-card__meta">Versão 2025 · assinado · 870 KB</span>
@@ -224,7 +243,7 @@
           </a>
 
           <a href="assets/docs/institucional/resolucao-tecnica-01-2026-tabelas-referenciais-de-precos.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-preco"/></svg><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">Resolução Técnica nº 01/2026: tabelas referenciais de preços</span>
               <span class="doc-card__meta">Valores de referência das funções de coordenação e apoio e premiação em dinheiro · 16/12/2026 · assinado · 340 KB</span>
@@ -233,7 +252,7 @@
           </a>
 
           <a href="assets/docs/institucional/relatorio-distribuicao-tra-ouro-2027.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-medalha"/></svg><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">Distribuição das TRA Ouro 2027</span>
               <span class="doc-card__meta">Regras, vagas por clube e lista sugerida, sujeita à confirmação dos clubes · 17/12/2026 · 2,1 MB</span>
@@ -242,7 +261,7 @@
           </a>
 
           <a href="notas.html#001-2026" class="doc-card">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">CIRC</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-circular"/></svg><span class="doc-card__icone-texto">CIRC</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">TRA, anuidades e valores de inscrição 2026</span>
               <span class="doc-card__meta">Circular nº 001/2026</span>
@@ -267,7 +286,7 @@
         <h3 class="docs-ano">2026</h3>
         <div class="docs-lista">
           <a href="assets/docs/atas/ata-02-2026-conselho-fiscal.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-fiscal"/></svg><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">Ata nº 02/2026: Conselho Fiscal</span>
               <span class="doc-card__meta">15/12/2026 · contas de 2026, com o Relatório Financeiro anexo · 278 KB</span>
@@ -275,7 +294,7 @@
             <span class="doc-card__seta" aria-hidden="true">↓</span>
           </a>
           <a href="assets/docs/atas/ata-01-2026-assembleia-geral-ordinaria.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-assembleia"/></svg><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">Ata nº 01/2026: Assembleia Geral Ordinária</span>
               <span class="doc-card__meta">11/01/2026 · contas de 2025, calendário e taxas de 2026 · 162 KB</span>
@@ -287,7 +306,7 @@
         <h3 class="docs-ano">2025</h3>
         <div class="docs-lista">
           <a href="assets/docs/atas/ata-07-2025-conselho-fiscal.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-fiscal"/></svg><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">Ata nº 07/2025: Conselho Fiscal</span>
               <span class="doc-card__meta">20/12/2025 · contas de 2025 · 128 KB</span>
@@ -295,7 +314,7 @@
             <span class="doc-card__seta" aria-hidden="true">↓</span>
           </a>
           <a href="assets/docs/atas/ata-06-2025-reuniao-extraordinaria.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-debate"/></svg><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">Ata nº 06/2025: Assembleia Extraordinária</span>
               <span class="doc-card__meta">05/10/2025 · avaliação da IV Copa Mato Grosso · 145 KB</span>
@@ -303,7 +322,7 @@
             <span class="doc-card__seta" aria-hidden="true">↓</span>
           </a>
           <a href="assets/docs/atas/ata-05-2025-reuniao-extraordinaria.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-debate"/></svg><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">Ata nº 05/2025: Assembleia Extraordinária</span>
               <span class="doc-card__meta">07/09/2025 · avaliação da III Copa Mato Grosso · 208 KB</span>
@@ -311,7 +330,7 @@
             <span class="doc-card__seta" aria-hidden="true">↓</span>
           </a>
           <a href="assets/docs/atas/ata-04-2025-conselho-fiscal.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-fiscal"/></svg><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">Ata nº 04/2025: Conselho Fiscal</span>
               <span class="doc-card__meta">08/06/2025 · balancete de 2024 · 321 KB</span>
@@ -319,7 +338,7 @@
             <span class="doc-card__seta" aria-hidden="true">↓</span>
           </a>
           <a href="assets/docs/atas/ata-03-2025-assembleia-extraordinaria.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-debate"/></svg><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">Ata nº 03/2025: Assembleia Extraordinária</span>
               <span class="doc-card__meta">08/06/2025 · avaliação da II Copa Mato Grosso e calendário · 188 KB</span>
@@ -327,7 +346,7 @@
             <span class="doc-card__seta" aria-hidden="true">↓</span>
           </a>
           <a href="assets/docs/atas/ata-02-2025-assembleia-extraordinaria.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-debate"/></svg><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">Ata nº 02/2025: Assembleia Extraordinária</span>
               <span class="doc-card__meta">25/01/2025 · repasses, TRA dos clubes e cursos · 609 KB</span>
@@ -335,7 +354,7 @@
             <span class="doc-card__seta" aria-hidden="true">↓</span>
           </a>
           <a href="assets/docs/atas/ata-01-2025-assembleia-geral-ordinaria.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-assembleia"/></svg><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">Ata nº 01/2025: Assembleia Geral Ordinária</span>
               <span class="doc-card__meta">10/01/2025 · contas de 2024 e eleição da diretoria 2025–2028 · 731 KB</span>
@@ -360,7 +379,7 @@
 
         <div class="docs-lista">
           <a href="assets/docs/relatorios/projeto-secel-2027.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-projeto"/></svg><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">Projeto SECEL 2027</span>
               <span class="doc-card__meta">Apresentação à Assembleia Geral: orçamento e justificativa dos itens · 15 páginas · 1,6 MB</span>
@@ -368,7 +387,7 @@
             <span class="doc-card__seta" aria-hidden="true">↓</span>
           </a>
           <a href="assets/docs/relatorios/relatorio-administrativo-2026.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-administrativo"/></svg><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">Relatório Administrativo 2026</span>
               <span class="doc-card__meta">Registros, eventos, clubes e Troféu Eficiência · 14 páginas · 817 KB</span>
@@ -376,7 +395,7 @@
             <span class="doc-card__seta" aria-hidden="true">↓</span>
           </a>
           <a href="assets/docs/relatorios/relatorio-financeiro-2026.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-financeiro"/></svg><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">Relatório Financeiro 2026</span>
               <span class="doc-card__meta">Receitas, despesas e saldo até 15/12/2026 · 12 páginas · 382 KB</span>
@@ -384,7 +403,7 @@
             <span class="doc-card__seta" aria-hidden="true">↓</span>
           </a>
           <a href="assets/docs/relatorios/relatorio-administrativo-2025.pdf" class="doc-card" target="_blank" rel="noopener">
-            <div class="doc-card__icone"><span class="doc-card__icone-texto">PDF</span></div>
+            <div class="doc-card__icone"><svg class="doc-card__desenho" aria-hidden="true" focusable="false"><use href="#ico-administrativo"/></svg><span class="doc-card__icone-texto">PDF</span></div>
             <div class="doc-card__corpo">
               <span class="doc-card__titulo">Relatório Administrativo 2025</span>
               <span class="doc-card__meta">Inclui o balanço financeiro de 2025 · 28 páginas · 6,8 MB</span>

@@ -108,7 +108,7 @@
 }
 .doc-card {
   display: grid;
-  grid-template-columns: 48px 1fr auto;
+  grid-template-columns: 60px 1fr auto;
   gap: var(--s-4);
   padding: var(--s-5);
   background: var(--bg-superficie);
@@ -122,15 +122,31 @@
 .doc-card:hover { border-color: var(--cor-azul); background: var(--neutro-100); color: inherit; }
 
 .doc-card__icone {
-  width: 48px;
-  height: 56px;
+  width: 60px;
+  height: 72px;
   background: var(--cor-azul);
   color: var(--texto-no-escuro);
   border-radius: var(--raio-sm);
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   position: relative;
   flex-shrink: 0;
+}
+/* cada seção tem a sua cor: regulamentos em azul, atas em verde, relatórios em azul-claro */
+#atas .doc-card__icone { background: var(--cor-verde-escuro); }
+#relatorios .doc-card__icone { background: var(--cor-azul-claro); }
+.doc-card__desenho {
+  width: 32px;
+  height: 32px;
+  margin-top: 4px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .doc-card__icone::before {
   content: '';
@@ -144,8 +160,9 @@
 }
 .doc-card__icone-texto {
   font-family: var(--fonte-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.05em;
+  font-size: 0.625rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
   font-weight: var(--peso-semi);
   position: relative;
   z-index: 1;
