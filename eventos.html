@@ -12,8 +12,9 @@
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/layout.css?v=7">
-  <link rel="stylesheet" href="assets/css/eventos.css?v=13">
+  <link rel="stylesheet" href="assets/css/layout.css?v=8">
+  <link rel="stylesheet" href="assets/css/calendario.css?v=6">
+  <link rel="stylesheet" href="assets/css/eventos.css?v=15">
   <link rel="stylesheet" href="assets/css/animacoes.css">
 </head>
 <body>
@@ -37,7 +38,7 @@
         <ul class="site-nav__lista" id="menu-principal">
           <li><a class="site-nav__link" href="index.html">Início</a></li>
           <li><a class="site-nav__link" href="eventos.html" aria-current="page">Eventos</a></li>
-          <li><a class="site-nav__link" href="calendario.html">Calendário</a></li>
+          <li><a class="site-nav__link" href="ranking.html">Ranking MT</a></li>
           <li><a class="site-nav__link" href="clubes.html">Clubes</a></li>
           <li><a class="site-nav__link" href="transmissoes.html">Transmissões</a></li>
           <li><a class="site-nav__link" href="governanca.html">Governança</a></li>
@@ -53,7 +54,7 @@
     <section class="pagina-cabecalho pagina-cabecalho--foto">
       <img class="pagina-cabecalho__foto" src="assets/img/cabecalho-clubes.webp" alt="">
       <div class="container">
-        <span class="pagina-cabecalho__rotulo">Temporada 2026</span>
+        <span class="pagina-cabecalho__rotulo">Temporadas 2026 e 2027</span>
         <h1 class="pagina-cabecalho__titulo">Competições oficiais em Mato Grosso.</h1>
         <p class="pagina-cabecalho__frase">Etapas estaduais, torneios regionais e campeonatos reconhecidos pela federação. Datas, categorias, inscrições e a circular de cada competição ficam na página do evento.</p>
       </div>
@@ -62,39 +63,243 @@
     <section class="secao">
       <div class="container">
 
-        <nav class="abas" aria-label="Filtro de eventos">
-          <a href="#proximos" class="abas__item ativo" aria-selected="true">Próximos <span class="abas__contador">1</span></a>
-          <a href="#realizados" class="abas__item">Realizados <span class="abas__contador">9</span></a>
-        </nav>
+        <div class="legenda" aria-hidden="true">
+          <span class="legenda__item"><span class="legenda__cor legenda__cor--estadual"></span> Estadual</span>
+          <span class="legenda__item"><span class="legenda__cor legenda__cor--regional"></span> Regional</span>
+          <span class="legenda__item"><span class="legenda__cor legenda__cor--nacional"></span> Nacional</span>
+        </div>
 
-        <!-- PRÓXIMOS -->
-        <div id="proximos">
-          <div class="eventos-grid">
-
-            <a href="evento.html" class="evento-card">
-              <div class="evento-card__data">
-                <span class="evento-card__data-mes">NOV</span>
-                <span class="evento-card__data-dia">27</span>
-                <span class="evento-card__data-ano">2026</span>
-              </div>
-              <div class="evento-card__corpo">
-                <div class="evento-card__status">
-                  <span class="badge badge--confirmado">INSCRIÇÕES ENCERRADAS</span>
-                  <span class="badge">ESTADUAL</span>
-                </div>
-                <h3 class="evento-card__nome">Copa Mato Grosso — 4ª Etapa</h3>
-                <p class="evento-card__local">Ginásio Aecim Tocantins · Cuiabá/MT</p>
-                <div class="evento-card__meta">
-                  <span>Individual e duplas <span>· 3 dias</span></span>
-                </div>
-              </div>
-            </a>
-
+        <div class="filtros" role="toolbar" aria-label="Filtros de eventos">
+          <div class="filtros__grupo">
+            <span class="filtros__rotulo">Abrangência</span>
+            <button type="button" class="filtros__btn ativo" data-filtro="abrangencia" data-valor="todas">Todas</button>
+            <button type="button" class="filtros__btn" data-filtro="abrangencia" data-valor="nacional">Nacional</button>
+            <button type="button" class="filtros__btn" data-filtro="abrangencia" data-valor="estadual">Estadual</button>
+            <button type="button" class="filtros__btn" data-filtro="abrangencia" data-valor="regional">Regional</button>
+          </div>
+          <div class="filtros__grupo">
+            <span class="filtros__rotulo">Ano</span>
+            <button type="button" class="filtros__btn ativo" data-filtro="ano" data-valor="todos">Todos</button>
+            <button type="button" class="filtros__btn" data-filtro="ano" data-valor="2025">2025</button>
+            <button type="button" class="filtros__btn" data-filtro="ano" data-valor="2026">2026</button>
+            <button type="button" class="filtros__btn" data-filtro="ano" data-valor="2027">2027</button>
           </div>
         </div>
 
-        <!-- REALIZADOS -->
-        <div id="realizados" style="margin-top: var(--s-16);">
+        <nav class="abas" aria-label="Próximos ou realizados">
+          <a href="#proximos" class="abas__item ativo" data-aba="proximos" aria-selected="true">Próximos <span class="abas__contador">9</span></a>
+          <a href="#realizados" class="abas__item" data-aba="realizados" aria-selected="false">Realizados <span class="abas__contador">10</span></a>
+        </nav>
+
+        <!-- PRÓXIMOS: do mais próximo para o mais distante -->
+        <div id="proximos" class="eventos-lista" data-ordem="asc">
+          <div class="eventos-linha">
+          <section class="timeline-mes">
+            <div class="timeline-mes__cabecalho">
+              <span class="timeline-mes__nome">Fevereiro</span>
+              <span class="timeline-mes__ano">2027</span>
+            </div>
+            <div class="timeline-mes__eventos">
+              <div class="timeline-evento timeline-evento--regional timeline-evento--previsto" data-abrangencia="regional" data-status="proximo" data-ano="2027">
+                <div class="timeline-evento__data">
+                  <span class="timeline-evento__data-dia">13</span>
+                  <span class="timeline-evento__data-sub">Sáb</span>
+                </div>
+                <div class="timeline-evento__corpo">
+                  <span class="timeline-evento__nome">TMB Regional 2027 — I&nbsp;Liga&nbsp;Mato&nbsp;Grosso</span>
+                  <span class="timeline-evento__local">Sede a definir</span>
+                </div>
+                <div class="timeline-evento__status">
+                  <span class="badge badge--confirmado">PREVISTO</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="timeline-mes">
+            <div class="timeline-mes__cabecalho">
+              <span class="timeline-mes__nome">Março</span>
+              <span class="timeline-mes__ano">2027</span>
+            </div>
+            <div class="timeline-mes__eventos">
+              <div class="timeline-evento timeline-evento--estadual timeline-evento--previsto" data-abrangencia="estadual" data-status="proximo" data-ano="2027">
+                <div class="timeline-evento__data">
+                  <span class="timeline-evento__data-dia">26</span>
+                  <span class="timeline-evento__data-sub">Sex · 3 dias</span>
+                </div>
+                <div class="timeline-evento__corpo">
+                  <span class="timeline-evento__nome">TMB Estadual 2027 — I&nbsp;Copa&nbsp;Mato&nbsp;Grosso</span>
+                  <span class="timeline-evento__local">Sede a definir</span>
+                </div>
+                <div class="timeline-evento__status">
+                  <span class="badge badge--confirmado">PREVISTO</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="timeline-mes">
+            <div class="timeline-mes__cabecalho">
+              <span class="timeline-mes__nome">Abril</span>
+              <span class="timeline-mes__ano">2027</span>
+            </div>
+            <div class="timeline-mes__eventos">
+              <div class="timeline-evento timeline-evento--estadual timeline-evento--previsto" data-abrangencia="estadual" data-status="proximo" data-ano="2027">
+                <div class="timeline-evento__data">
+                  <span class="timeline-evento__data-dia">30</span>
+                  <span class="timeline-evento__data-sub">Sex · 3 dias</span>
+                </div>
+                <div class="timeline-evento__corpo">
+                  <span class="timeline-evento__nome">TMB Estadual 2027 — II&nbsp;Copa&nbsp;Mato&nbsp;Grosso</span>
+                  <span class="timeline-evento__local">Sede a definir</span>
+                </div>
+                <div class="timeline-evento__status">
+                  <span class="badge badge--confirmado">PREVISTO</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="timeline-mes">
+            <div class="timeline-mes__cabecalho">
+              <span class="timeline-mes__nome">Junho</span>
+              <span class="timeline-mes__ano">2027</span>
+            </div>
+            <div class="timeline-mes__eventos">
+              <div class="timeline-evento timeline-evento--regional timeline-evento--previsto" data-abrangencia="regional" data-status="proximo" data-ano="2027">
+                <div class="timeline-evento__data">
+                  <span class="timeline-evento__data-dia">19</span>
+                  <span class="timeline-evento__data-sub">Sáb</span>
+                </div>
+                <div class="timeline-evento__corpo">
+                  <span class="timeline-evento__nome">TMB Regional 2027 — II&nbsp;Liga&nbsp;Mato&nbsp;Grosso</span>
+                  <span class="timeline-evento__local">Sede a definir</span>
+                </div>
+                <div class="timeline-evento__status">
+                  <span class="badge badge--confirmado">PREVISTO</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="timeline-mes">
+            <div class="timeline-mes__cabecalho">
+              <span class="timeline-mes__nome">Julho</span>
+              <span class="timeline-mes__ano">2027</span>
+            </div>
+            <div class="timeline-mes__eventos">
+              <div class="timeline-evento timeline-evento--nacional timeline-evento--previsto" data-abrangencia="nacional" data-status="proximo" data-ano="2027">
+                <div class="timeline-evento__data">
+                  <span class="timeline-evento__data-dia">22</span>
+                  <span class="timeline-evento__data-sub">Qui · 4 dias</span>
+                </div>
+                <div class="timeline-evento__corpo">
+                  <span class="timeline-evento__nome">Copa Brasil 2027 — Cuiabá</span>
+                  <span class="timeline-evento__local">Cuiabá/MT</span>
+                </div>
+                <div class="timeline-evento__status">
+                  <span class="badge badge--confirmado">PREVISTO</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="timeline-mes">
+            <div class="timeline-mes__cabecalho">
+              <span class="timeline-mes__nome">Agosto</span>
+              <span class="timeline-mes__ano">2027</span>
+            </div>
+            <div class="timeline-mes__eventos">
+              <div class="timeline-evento timeline-evento--regional timeline-evento--previsto" data-abrangencia="regional" data-status="proximo" data-ano="2027">
+                <div class="timeline-evento__data">
+                  <span class="timeline-evento__data-dia">14</span>
+                  <span class="timeline-evento__data-sub">Sáb</span>
+                </div>
+                <div class="timeline-evento__corpo">
+                  <span class="timeline-evento__nome">TMB Regional 2027 — III&nbsp;Liga&nbsp;Mato&nbsp;Grosso</span>
+                  <span class="timeline-evento__local">Sede a definir</span>
+                </div>
+                <div class="timeline-evento__status">
+                  <span class="badge badge--confirmado">PREVISTO</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="timeline-mes">
+            <div class="timeline-mes__cabecalho">
+              <span class="timeline-mes__nome">Setembro</span>
+              <span class="timeline-mes__ano">2027</span>
+            </div>
+            <div class="timeline-mes__eventos">
+              <div class="timeline-evento timeline-evento--estadual timeline-evento--previsto" data-abrangencia="estadual" data-status="proximo" data-ano="2027">
+                <div class="timeline-evento__data">
+                  <span class="timeline-evento__data-dia">10</span>
+                  <span class="timeline-evento__data-sub">Sex · 3 dias</span>
+                </div>
+                <div class="timeline-evento__corpo">
+                  <span class="timeline-evento__nome">TMB Estadual 2027 — III&nbsp;Copa&nbsp;Mato&nbsp;Grosso</span>
+                  <span class="timeline-evento__local">Sede a definir</span>
+                </div>
+                <div class="timeline-evento__status">
+                  <span class="badge badge--confirmado">PREVISTO</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="timeline-mes">
+            <div class="timeline-mes__cabecalho">
+              <span class="timeline-mes__nome">Outubro</span>
+              <span class="timeline-mes__ano">2027</span>
+            </div>
+            <div class="timeline-mes__eventos">
+              <div class="timeline-evento timeline-evento--regional timeline-evento--previsto" data-abrangencia="regional" data-status="proximo" data-ano="2027">
+                <div class="timeline-evento__data">
+                  <span class="timeline-evento__data-dia">16</span>
+                  <span class="timeline-evento__data-sub">Sáb</span>
+                </div>
+                <div class="timeline-evento__corpo">
+                  <span class="timeline-evento__nome">TMB Regional 2027 — IV&nbsp;Liga&nbsp;Mato&nbsp;Grosso</span>
+                  <span class="timeline-evento__local">Sede a definir</span>
+                </div>
+                <div class="timeline-evento__status">
+                  <span class="badge badge--confirmado">PREVISTO</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="timeline-mes">
+            <div class="timeline-mes__cabecalho">
+              <span class="timeline-mes__nome">Novembro</span>
+              <span class="timeline-mes__ano">2027</span>
+            </div>
+            <div class="timeline-mes__eventos">
+              <div class="timeline-evento timeline-evento--estadual timeline-evento--previsto" data-abrangencia="estadual" data-status="proximo" data-ano="2027">
+                <div class="timeline-evento__data">
+                  <span class="timeline-evento__data-dia">05</span>
+                  <span class="timeline-evento__data-sub">Sex · 3 dias</span>
+                </div>
+                <div class="timeline-evento__corpo">
+                  <span class="timeline-evento__nome">TMB Estadual 2027 — IV&nbsp;Copa&nbsp;Mato&nbsp;Grosso</span>
+                  <span class="timeline-evento__local">Sede a definir</span>
+                </div>
+                <div class="timeline-evento__status">
+                  <span class="badge badge--confirmado">PREVISTO</span>
+                </div>
+              </div>
+            </div>
+          </section>
+          </div>
+          <div class="aviso eventos-vazio" role="status" hidden>
+            <span class="aviso__rotulo">Nenhum evento</span>
+            <span class="eventos-vazio__texto">Nenhum evento para esse filtro.</span>
+          </div>
+        </div>
+
+        <!-- REALIZADOS: do mais recente para o mais antigo -->
+        <div id="realizados" class="eventos-lista" data-ordem="desc">
           <div class="secao__cabecalho">
             <div>
               <span class="secao__rotulo">Já aconteceram</span>
@@ -102,179 +307,212 @@
             </div>
           </div>
 
-          <div class="eventos-grid">
-
-            <a href="evento-copa-mt-3.html" class="evento-card">
-              <div class="evento-card__data">
-                <span class="evento-card__data-mes">SET</span>
-                <span class="evento-card__data-dia">04</span>
-                <span class="evento-card__data-ano">2026</span>
-              </div>
-              <div class="evento-card__corpo">
-                <div class="evento-card__status">
+          <div class="eventos-linha">
+          <section class="timeline-mes">
+            <div class="timeline-mes__cabecalho">
+              <span class="timeline-mes__nome">Novembro</span>
+              <span class="timeline-mes__ano">2026</span>
+            </div>
+            <div class="timeline-mes__eventos">
+              <a href="evento-copa-mt-4.html" class="timeline-evento timeline-evento--estadual" data-abrangencia="estadual" data-status="encerrado" data-ano="2026">
+                <div class="timeline-evento__data">
+                  <span class="timeline-evento__data-dia">27</span>
+                  <span class="timeline-evento__data-sub">Sex · 3 dias</span>
+                </div>
+                <div class="timeline-evento__corpo">
+                  <span class="timeline-evento__nome">TMB Estadual 2026 — IV&nbsp;Copa&nbsp;Mato&nbsp;Grosso</span>
+                  <span class="timeline-evento__local">Ginásio Aecim Tocantins · Cuiabá/MT</span>
+                </div>
+                <div class="timeline-evento__status">
                   <span class="badge badge--encerrado">ENCERRADO</span>
-                  <span class="badge">ESTADUAL</span>
                 </div>
-                <h3 class="evento-card__nome">Copa Mato Grosso — 3ª Etapa</h3>
-                <p class="evento-card__local">Ginásio Didé Martins · Lucas do Rio Verde/MT</p>
-                <div class="evento-card__meta">
-                  <span>Ver detalhes e circular →</span>
-                </div>
-              </div>
-            </a>
+              </a>
+            </div>
+          </section>
 
-            <a href="evento-liga-mt-4.html" class="evento-card">
-              <div class="evento-card__data">
-                <span class="evento-card__data-mes">AGO</span>
-                <span class="evento-card__data-dia">15</span>
-                <span class="evento-card__data-ano">2026</span>
-              </div>
-              <div class="evento-card__corpo">
-                <div class="evento-card__status">
+          <section class="timeline-mes">
+            <div class="timeline-mes__cabecalho">
+              <span class="timeline-mes__nome">Setembro</span>
+              <span class="timeline-mes__ano">2026</span>
+            </div>
+            <div class="timeline-mes__eventos">
+              <a href="evento-copa-mt-3.html" class="timeline-evento timeline-evento--estadual" data-abrangencia="estadual" data-status="encerrado" data-ano="2026">
+                <div class="timeline-evento__data">
+                  <span class="timeline-evento__data-dia">04</span>
+                  <span class="timeline-evento__data-sub">Sex · 3 dias</span>
+                </div>
+                <div class="timeline-evento__corpo">
+                  <span class="timeline-evento__nome">TMB Estadual 2026 — III&nbsp;Copa&nbsp;Mato&nbsp;Grosso</span>
+                  <span class="timeline-evento__local">Ginásio Didé Martins · Lucas do Rio Verde/MT</span>
+                </div>
+                <div class="timeline-evento__status">
                   <span class="badge badge--encerrado">ENCERRADO</span>
-                  <span class="badge">REGIONAL</span>
                 </div>
-                <h3 class="evento-card__nome">Liga Mato Grosso — 4ª Etapa</h3>
-                <p class="evento-card__local">Confresa, Cuiabá e Sinop/MT</p>
-                <div class="evento-card__meta">
-                  <span>Ver detalhes e circular →</span>
-                </div>
-              </div>
-            </a>
+              </a>
+            </div>
+          </section>
 
-            <a href="evento-liga-mt-3-porto-alegre-do-norte.html" class="evento-card">
-              <div class="evento-card__data">
-                <span class="evento-card__data-mes">AGO</span>
-                <span class="evento-card__data-dia">01</span>
-                <span class="evento-card__data-ano">2026</span>
-              </div>
-              <div class="evento-card__corpo">
-                <div class="evento-card__status">
+          <section class="timeline-mes">
+            <div class="timeline-mes__cabecalho">
+              <span class="timeline-mes__nome">Agosto</span>
+              <span class="timeline-mes__ano">2026</span>
+            </div>
+            <div class="timeline-mes__eventos">
+              <a href="evento-liga-mt-4.html" class="timeline-evento timeline-evento--regional" data-abrangencia="regional" data-status="encerrado" data-ano="2026">
+                <div class="timeline-evento__data">
+                  <span class="timeline-evento__data-dia">15</span>
+                  <span class="timeline-evento__data-sub">Sáb</span>
+                </div>
+                <div class="timeline-evento__corpo">
+                  <span class="timeline-evento__nome">TMB Regional 2026 — IV&nbsp;Liga&nbsp;Mato&nbsp;Grosso</span>
+                  <span class="timeline-evento__local">Confresa, Cuiabá e Sinop/MT</span>
+                </div>
+                <div class="timeline-evento__status">
                   <span class="badge badge--encerrado">ENCERRADO</span>
-                  <span class="badge">REGIONAL</span>
                 </div>
-                <h3 class="evento-card__nome">Liga Mato Grosso — 3ª Etapa</h3>
-                <p class="evento-card__local">Ginásio Wagner Santana Guimarães · Porto Alegre do Norte/MT</p>
-                <div class="evento-card__meta">
-                  <span>Ver detalhes e circular →</span>
+              </a>
+              <a href="evento-liga-mt-3-porto-alegre-do-norte.html" class="timeline-evento timeline-evento--regional" data-abrangencia="regional" data-status="encerrado" data-ano="2026">
+                <div class="timeline-evento__data">
+                  <span class="timeline-evento__data-dia">01</span>
+                  <span class="timeline-evento__data-sub">Sáb</span>
                 </div>
-              </div>
-            </a>
-
-            <a href="evento-liga-mt-3.html" class="evento-card">
-              <div class="evento-card__data">
-                <span class="evento-card__data-mes">JUL</span>
-                <span class="evento-card__data-dia">25</span>
-                <span class="evento-card__data-ano">2026</span>
-              </div>
-              <div class="evento-card__corpo">
-                <div class="evento-card__status">
+                <div class="timeline-evento__corpo">
+                  <span class="timeline-evento__nome">TMB Regional 2026 — III&nbsp;Liga&nbsp;Mato&nbsp;Grosso</span>
+                  <span class="timeline-evento__local">Ginásio Wagner Santana Guimarães · Porto Alegre do Norte/MT</span>
+                </div>
+                <div class="timeline-evento__status">
                   <span class="badge badge--encerrado">ENCERRADO</span>
-                  <span class="badge">REGIONAL</span>
                 </div>
-                <h3 class="evento-card__nome">Liga Mato Grosso — 3ª Etapa</h3>
-                <p class="evento-card__local">Lucas do Rio Verde e Rondonópolis/MT</p>
-                <div class="evento-card__meta">
-                  <span>Ver detalhes e circular →</span>
-                </div>
-              </div>
-            </a>
+              </a>
+            </div>
+          </section>
 
-            <a href="evento-liga-mt-2.html" class="evento-card">
-              <div class="evento-card__data">
-                <span class="evento-card__data-mes">JUN</span>
-                <span class="evento-card__data-dia">27</span>
-                <span class="evento-card__data-ano">2026</span>
-              </div>
-              <div class="evento-card__corpo">
-                <div class="evento-card__status">
+          <section class="timeline-mes">
+            <div class="timeline-mes__cabecalho">
+              <span class="timeline-mes__nome">Julho</span>
+              <span class="timeline-mes__ano">2026</span>
+            </div>
+            <div class="timeline-mes__eventos">
+              <a href="evento-liga-mt-3.html" class="timeline-evento timeline-evento--regional" data-abrangencia="regional" data-status="encerrado" data-ano="2026">
+                <div class="timeline-evento__data">
+                  <span class="timeline-evento__data-dia">25</span>
+                  <span class="timeline-evento__data-sub">Sáb</span>
+                </div>
+                <div class="timeline-evento__corpo">
+                  <span class="timeline-evento__nome">TMB Regional 2026 — III&nbsp;Liga&nbsp;Mato&nbsp;Grosso</span>
+                  <span class="timeline-evento__local">Lucas do Rio Verde e Rondonópolis/MT</span>
+                </div>
+                <div class="timeline-evento__status">
                   <span class="badge badge--encerrado">ENCERRADO</span>
-                  <span class="badge">REGIONAL</span>
                 </div>
-                <h3 class="evento-card__nome">Liga Mato Grosso — 2ª Etapa</h3>
-                <p class="evento-card__local">Primavera do Leste, Sorriso e Confresa/MT</p>
-                <div class="evento-card__meta">
-                  <span>Ver detalhes e circular →</span>
-                </div>
-              </div>
-            </a>
+              </a>
+            </div>
+          </section>
 
-            <a href="evento-copa-brasil.html" class="evento-card">
-              <div class="evento-card__data">
-                <span class="evento-card__data-mes">JUN</span>
-                <span class="evento-card__data-dia">04</span>
-                <span class="evento-card__data-ano">2026</span>
-              </div>
-              <div class="evento-card__corpo">
-                <div class="evento-card__status">
+          <section class="timeline-mes">
+            <div class="timeline-mes__cabecalho">
+              <span class="timeline-mes__nome">Junho</span>
+              <span class="timeline-mes__ano">2026</span>
+            </div>
+            <div class="timeline-mes__eventos">
+              <a href="evento-liga-mt-2.html" class="timeline-evento timeline-evento--regional" data-abrangencia="regional" data-status="encerrado" data-ano="2026">
+                <div class="timeline-evento__data">
+                  <span class="timeline-evento__data-dia">27</span>
+                  <span class="timeline-evento__data-sub">Sáb</span>
+                </div>
+                <div class="timeline-evento__corpo">
+                  <span class="timeline-evento__nome">TMB Regional 2026 — II&nbsp;Liga&nbsp;Mato&nbsp;Grosso</span>
+                  <span class="timeline-evento__local">Primavera do Leste, Sorriso e Confresa/MT</span>
+                </div>
+                <div class="timeline-evento__status">
                   <span class="badge badge--encerrado">ENCERRADO</span>
-                  <span class="badge">NACIONAL</span>
                 </div>
-                <h3 class="evento-card__nome">Copa Brasil Ouro — Cuiabá</h3>
-                <p class="evento-card__local">Ginásio Poliesportivo da UFMT · Cuiabá/MT</p>
-                <div class="evento-card__meta">
-                  <span>Ver detalhes e circular →</span>
+              </a>
+              <a href="evento-copa-brasil.html" class="timeline-evento timeline-evento--nacional" data-abrangencia="nacional" data-status="encerrado" data-ano="2026">
+                <div class="timeline-evento__data">
+                  <span class="timeline-evento__data-dia">04</span>
+                  <span class="timeline-evento__data-sub">Qui · 4 dias</span>
                 </div>
-              </div>
-            </a>
-
-            <a href="evento-copa-mt-2.html" class="evento-card">
-              <div class="evento-card__data">
-                <span class="evento-card__data-mes">ABR</span>
-                <span class="evento-card__data-dia">25</span>
-                <span class="evento-card__data-ano">2026</span>
-              </div>
-              <div class="evento-card__corpo">
-                <div class="evento-card__status">
+                <div class="timeline-evento__corpo">
+                  <span class="timeline-evento__nome">Copa Brasil Ouro — Cuiabá</span>
+                  <span class="timeline-evento__local">Ginásio Poliesportivo da UFMT · Cuiabá/MT</span>
+                </div>
+                <div class="timeline-evento__status">
                   <span class="badge badge--encerrado">ENCERRADO</span>
-                  <span class="badge">ESTADUAL</span>
                 </div>
-                <h3 class="evento-card__nome">Copa Mato Grosso — 2ª Etapa</h3>
-                <p class="evento-card__local">Ginásio E. M. Cora Coralina · Lucas do Rio Verde/MT</p>
-                <div class="evento-card__meta">
-                  <span>Ver detalhes e circular →</span>
-                </div>
-              </div>
-            </a>
+              </a>
+            </div>
+          </section>
 
-            <a href="evento-liga-mt-1.html" class="evento-card">
-              <div class="evento-card__data">
-                <span class="evento-card__data-mes">MAR</span>
-                <span class="evento-card__data-dia">28</span>
-                <span class="evento-card__data-ano">2026</span>
-              </div>
-              <div class="evento-card__corpo">
-                <div class="evento-card__status">
+          <section class="timeline-mes">
+            <div class="timeline-mes__cabecalho">
+              <span class="timeline-mes__nome">Abril</span>
+              <span class="timeline-mes__ano">2026</span>
+            </div>
+            <div class="timeline-mes__eventos">
+              <a href="evento-copa-mt-2.html" class="timeline-evento timeline-evento--estadual" data-abrangencia="estadual" data-status="encerrado" data-ano="2026">
+                <div class="timeline-evento__data">
+                  <span class="timeline-evento__data-dia">25</span>
+                  <span class="timeline-evento__data-sub">Sáb · 2 dias</span>
+                </div>
+                <div class="timeline-evento__corpo">
+                  <span class="timeline-evento__nome">TMB Estadual 2026 — II&nbsp;Copa&nbsp;Mato&nbsp;Grosso</span>
+                  <span class="timeline-evento__local">Ginásio E. M. Cora Coralina · Lucas do Rio Verde/MT</span>
+                </div>
+                <div class="timeline-evento__status">
                   <span class="badge badge--encerrado">ENCERRADO</span>
-                  <span class="badge">REGIONAL</span>
                 </div>
-                <h3 class="evento-card__nome">Liga Mato Grosso — 1ª Etapa</h3>
-                <p class="evento-card__local">Cuiabá, Sinop e Confresa/MT</p>
-                <div class="evento-card__meta">
-                  <span>Ver detalhes e circular →</span>
-                </div>
-              </div>
-            </a>
+              </a>
+            </div>
+          </section>
 
-            <a href="evento-copa-mt-1.html" class="evento-card">
-              <div class="evento-card__data">
-                <span class="evento-card__data-mes">FEV</span>
-                <span class="evento-card__data-dia">21</span>
-                <span class="evento-card__data-ano">2026</span>
-              </div>
-              <div class="evento-card__corpo">
-                <div class="evento-card__status">
+          <section class="timeline-mes">
+            <div class="timeline-mes__cabecalho">
+              <span class="timeline-mes__nome">Março</span>
+              <span class="timeline-mes__ano">2026</span>
+            </div>
+            <div class="timeline-mes__eventos">
+              <a href="evento-liga-mt-1.html" class="timeline-evento timeline-evento--regional" data-abrangencia="regional" data-status="encerrado" data-ano="2026">
+                <div class="timeline-evento__data">
+                  <span class="timeline-evento__data-dia">28</span>
+                  <span class="timeline-evento__data-sub">Sáb</span>
+                </div>
+                <div class="timeline-evento__corpo">
+                  <span class="timeline-evento__nome">TMB Regional 2026 — I&nbsp;Liga&nbsp;Mato&nbsp;Grosso</span>
+                  <span class="timeline-evento__local">Cuiabá, Sinop e Confresa/MT</span>
+                </div>
+                <div class="timeline-evento__status">
                   <span class="badge badge--encerrado">ENCERRADO</span>
-                  <span class="badge">ESTADUAL</span>
                 </div>
-                <h3 class="evento-card__nome">Copa Mato Grosso — 1ª Etapa</h3>
-                <p class="evento-card__local">Ginásio Coberto da UFMT · Cuiabá/MT</p>
-                <div class="evento-card__meta">
-                  <span>Ver detalhes e circular →</span>
-                </div>
-              </div>
-            </a>
+              </a>
+            </div>
+          </section>
 
+          <section class="timeline-mes">
+            <div class="timeline-mes__cabecalho">
+              <span class="timeline-mes__nome">Fevereiro</span>
+              <span class="timeline-mes__ano">2026</span>
+            </div>
+            <div class="timeline-mes__eventos">
+              <a href="evento-copa-mt-1.html" class="timeline-evento timeline-evento--estadual" data-abrangencia="estadual" data-status="encerrado" data-ano="2026">
+                <div class="timeline-evento__data">
+                  <span class="timeline-evento__data-dia">21</span>
+                  <span class="timeline-evento__data-sub">Sáb · 2 dias</span>
+                </div>
+                <div class="timeline-evento__corpo">
+                  <span class="timeline-evento__nome">TMB Estadual 2026 — I&nbsp;Copa&nbsp;Mato&nbsp;Grosso</span>
+                  <span class="timeline-evento__local">Ginásio Coberto da UFMT · Cuiabá/MT</span>
+                </div>
+                <div class="timeline-evento__status">
+                  <span class="badge badge--encerrado">ENCERRADO</span>
+                </div>
+              </a>
+            </div>
+          </section>
+          </div>
+          <div class="aviso eventos-vazio" role="status" hidden>
+            <span class="aviso__rotulo">Nenhum evento</span>
+            <span class="eventos-vazio__texto">Nenhum evento para esse filtro.</span>
           </div>
         </div>
 
@@ -284,7 +522,7 @@
     <section class="container" style="padding-bottom: var(--s-16);">
       <div class="aviso" role="status">
         <span class="aviso__rotulo">Fonte</span>
-        <span>Circulares oficiais da FMTTM, temporada 2026. Datas e locais podem ser retificados por nota oficial.</span>
+        <span>Circulares oficiais da FMTTM (2026) e calendário da FMTTM para 2027. Datas e locais podem ser retificados por nota oficial.</span>
       </div>
     </section>
 
@@ -337,13 +575,56 @@
   </footer>
 
   <script>
-    document.querySelectorAll('.abas__item').forEach(aba => {
-      aba.addEventListener('click', () => {
-        document.querySelectorAll('.abas__item').forEach(a => { a.classList.remove('ativo'); a.setAttribute('aria-selected', 'false'); });
-        aba.classList.add('ativo');
-        aba.setAttribute('aria-selected', 'true');
+    // Filtros (abrangência e ano) e abas Próximos / Realizados.
+    // Próximos: do mais próximo para o mais distante. Realizados: do mais recente para o mais antigo.
+    const estado = { abrangencia: 'todas', ano: 'todos', aba: location.hash === '#realizados' ? 'realizados' : 'proximos' };
+
+    document.querySelectorAll('.filtros__btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const grupo = btn.dataset.filtro;
+        document.querySelectorAll(`.filtros__btn[data-filtro="${grupo}"]`).forEach(b => b.classList.remove('ativo'));
+        btn.classList.add('ativo');
+        estado[grupo] = btn.dataset.valor;
+        aplicar();
       });
     });
+
+    document.querySelectorAll('.abas__item').forEach(aba => {
+      aba.addEventListener('click', ev => {
+        ev.preventDefault();
+        estado.aba = aba.dataset.aba;
+        history.replaceState(null, '', '#' + estado.aba);
+        aplicar();
+      });
+    });
+
+    function aplicar() {
+      document.querySelectorAll('.eventos-lista').forEach(lista => {
+        let visiveis = 0;
+        lista.querySelectorAll('.timeline-evento').forEach(e => {
+          const ok = (estado.abrangencia === 'todas' || e.dataset.abrangencia === estado.abrangencia)
+                  && (estado.ano === 'todos' || e.dataset.ano === estado.ano);
+          e.hidden = !ok;
+          if (ok) visiveis++;
+        });
+        lista.querySelectorAll('.timeline-mes').forEach(m => {
+          m.hidden = !m.querySelector('.timeline-evento:not([hidden])');
+        });
+        const vazio = lista.querySelector('.eventos-vazio');
+        vazio.hidden = visiveis > 0;
+        vazio.querySelector('.eventos-vazio__texto').textContent = estado.ano === '2025'
+          ? 'Os eventos de 2025 ainda não foram publicados no site.'
+          : 'Nenhum evento para esse filtro.';
+        document.querySelector(`.abas__item[data-aba="${lista.id}"] .abas__contador`).textContent = visiveis;
+        lista.hidden = lista.id !== estado.aba;
+      });
+      document.querySelectorAll('.abas__item').forEach(a => {
+        const ativa = a.dataset.aba === estado.aba;
+        a.classList.toggle('ativo', ativa);
+        a.setAttribute('aria-selected', ativa);
+      });
+    }
+    aplicar();
   </script>
   <script src="assets/js/animacoes.js?v=2" defer></script>
 

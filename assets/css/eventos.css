@@ -546,3 +546,70 @@ a.arquivo-card:hover .arquivo-card__icone--agenda {
 @media (max-width: 520px) {
   .categoria-bloco--largo { grid-column: 1 / -1; }
 }
+
+/* -------- Filtros de eventos (mesmo visual do calendário) -- */
+
+.filtros {
+  display: flex;
+  gap: var(--s-6);
+  flex-wrap: wrap;
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--borda);
+  margin-bottom: var(--s-10);
+  align-items: center;
+}
+.filtros__grupo {
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.filtros__rotulo {
+  font-family: var(--fonte-mono);
+  font-size: 0.6875rem;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--texto-fraco);
+  font-weight: var(--peso-medio);
+}
+.filtros__btn {
+  padding: 0.4rem 0.8rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.6875rem;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--texto-corpo);
+  background: transparent;
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio-sm);
+  cursor: pointer;
+  transition: all var(--anim-rapida);
+  font-weight: var(--peso-medio);
+}
+.filtros__btn:hover { color: var(--texto-forte); border-color: var(--cor-azul); }
+.filtros__btn.ativo {
+  background: var(--cor-azul);
+  color: var(--texto-no-escuro);
+  border-color: var(--cor-azul);
+}
+.filtros { margin-bottom: var(--s-6); }
+
+.evento-card--previsto:hover { border-color: var(--borda); }
+.evento-card[hidden], .eventos-grid[hidden], .eventos-lista[hidden], .eventos-vazio[hidden] { display: none; }
+
+@media (max-width: 640px) {
+  .filtros { gap: var(--s-4); }
+  .filtros__grupo {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .filtros__grupo::-webkit-scrollbar { display: none; }
+  .filtros__btn, .filtros__rotulo { flex-shrink: 0; white-space: nowrap; }
+}
+
+/* Linha do tempo por mês (estilo vem do calendario.css) */
+.eventos-linha { margin-top: var(--s-2); }
+.eventos-lista .secao__cabecalho { display: none; }

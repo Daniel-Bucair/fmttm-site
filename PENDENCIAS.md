@@ -1,18 +1,18 @@
 # Pendências do site da FMTTM
 
-Situação em 23/11/2026. Ordenado pelo que vence primeiro.
+Situação em 21/12/2026. Ordenado pelo que vence primeiro.
 
-## 1. Copa MT 4ª etapa (27 a 29/11, Cuiabá)
+## 1. Resultados de 2026
 
-Inscrições encerradas em 15/11; data e local confirmados; circular oficial publicada.
+A IV Copa Mato Grosso foi encerrada no site (`evento-copa-mt-4.html`); o botão "Individual" aponta para os resultados no CBTM Web (evento 6195).
 
-- [ ] Opcional: flyer do evento na home (há um comentário em `index.html` marcando o lugar).
-
-Depois do dia 29:
-
-- [ ] Marcar como encerrado na home, em Eventos, no Calendário (`data-status="encerrado"`) e na página do evento.
-- [ ] Publicar os resultados em `assets/docs/resultados/`.
-- [ ] Dar página própria ao evento (`evento-copa-mt-4.html`, copiando o `evento.html`) e atualizar os links que apontam para `evento.html`.
+- [ ] Publicar os resultados em PDF em `assets/docs/resultados/` dos eventos que ainda não os têm (Copa MT I a IV, Liga MT I, III e IV). As planilhas exportadas do CBTM Web estão em `eventos\inscrições e resultados\`, na pasta da Federação.
+- [ ] Agendas da IV Copa: os arquivos em `agendas/` ainda usam o nome antigo `2026-11-28-rak-*`. Renomear exige atualizar os links da página do evento.
+- [ ] Calendário 2027: as 9 etapas da planilha "FMTTM Calendário", pelos dias coloridos de 21/12, já estão em `eventos.html` como PREVISTO, sem página própria: Ligas em 13/02, 19/06, 14/08 e 16/10; Copas MT em 26–28/03, 30/04–02/05, 10–12/09 e 05–07/11; Copa Brasil de 22 a 25/07, em Cuiabá. Ainda falta confirmar:
+  - as sedes, que aparecem como "Sede a definir";
+  - as datas das Copas MT e da Copa Brasil, porque a lista embaixo da planilha ainda traz as de 2026.
+  Quando sair cada circular, criar a página do evento e trocar o cartão `<div>` por um link.
+- [ ] 2025: o filtro de ano já existe em Eventos, mas não há eventos de 2025 cadastrados no site.
 
 ## 2. Fotos
 

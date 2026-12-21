@@ -21,7 +21,6 @@ Site da Federação Matogrossense de Tênis de Mesa. HTML, CSS e JS puros, sem b
 ├── eventos.html         Lista de eventos (próximos e realizados)
 ├── evento.html          Copa MT 4ª etapa (modelo para novas páginas de evento)
 ├── evento-*.html        Uma página por evento de 2026
-├── calendario.html      Linha do tempo mês a mês com filtros
 ├── clubes.html          Clubes filiados com busca e filtro por cidade
 ├── transmissoes.html    Canal do YouTube
 ├── governanca.html      Diretoria, conselho fiscal e documentos
@@ -39,7 +38,7 @@ Site da Federação Matogrossense de Tênis de Mesa. HTML, CSS e JS puros, sem b
 ## Como editar
 
 - **Cor da marca:** `assets/css/tokens.css` (`--cor-azul`, `--cor-verde`, `--cor-amarelo`).
-- **Evento no calendário:** copiar um bloco `<section class="timeline-mes">` em `calendario.html` e ajustar `data-abrangencia` e `data-status`.
+- **Evento na linha do tempo:** em `eventos.html`, copiar um bloco `<a class="timeline-evento">` para o mês certo, dentro da aba Próximos ou Realizados, e ajustar `data-abrangencia`, `data-status` e `data-ano`.
 - **Clube:** copiar um `<article class="clube-card">` em `clubes.html` e preencher `data-nome` e `data-cidade` (sem acento, minúsculas) para o filtro funcionar.
 - **Nota oficial:** copiar um `<a class="nota-linha">` em `notas.html`; para o texto completo, duplicar o `<article class="nota-detalhe">` com um `id` igual ao `href`.
 - **Convênio:** acrescentar ao array `CONVENIOS` no fim de `transparencia.html`.

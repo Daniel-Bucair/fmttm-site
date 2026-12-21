@@ -1,0 +1,165 @@
+/* ============================================================
+   RANKING MT — classificação estadual por categoria.
+   Cabeçalho e filtros copiados do calendário (mesmo visual).
+   ============================================================ */
+
+.pagina-cabecalho { background: var(--cor-azul); color: var(--texto-no-escuro); padding-block: var(--s-10) var(--s-12); position: relative; overflow: hidden; isolation: isolate; }
+.pagina-cabecalho::before { content: ''; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(var(--linha-mesa) 1px, transparent 1px), linear-gradient(90deg, var(--linha-mesa) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at center, #000 55%, transparent 95%); }
+
+/* Foto de fundo com vinheta escura por cima p/ manter o título legível (mesma de Clubes) */
+.pagina-cabecalho__foto { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+.pagina-cabecalho--foto::after { content: ''; position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg, rgba(15, 18, 34, 0.72) 0%, rgba(15, 18, 34, 0.5) 50%, rgba(15, 18, 34, 0.25) 100%); }
+/* Sombra leve no texto: a vinheta mais clara deixa a foto aparecer sem perder a leitura */
+.pagina-cabecalho--foto { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
+.pagina-cabecalho__rotulo { font-family: var(--fonte-mono); font-size: var(--ts-sm); color: var(--cor-amarelo); letter-spacing: var(--tracking-mono); text-transform: uppercase; display: inline-flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-5); }
+.pagina-cabecalho__rotulo::before { content: ''; width: 24px; height: 1px; background: var(--cor-amarelo); }
+.pagina-cabecalho__titulo { color: var(--texto-no-escuro); font-size: var(--ts-3xl); letter-spacing: -0.02em; margin-bottom: var(--s-4); max-width: 22ch; }
+.pagina-cabecalho__frase { font-size: var(--ts-md); color: rgba(255, 255, 255, 0.85); max-width: 60ch; }
+
+/* -------- Filtros ----------------------------------------- */
+
+.filtros {
+  display: flex;
+  gap: var(--s-6);
+  flex-wrap: wrap;
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--borda);
+  margin-bottom: var(--s-10);
+  align-items: center;
+}
+.filtros__grupo {
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.filtros__rotulo {
+  font-family: var(--fonte-mono);
+  font-size: 0.6875rem;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--texto-fraco);
+  font-weight: var(--peso-medio);
+}
+.filtros__btn {
+  padding: 0.4rem 0.8rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.6875rem;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--texto-corpo);
+  background: transparent;
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio-sm);
+  cursor: pointer;
+  transition: all var(--anim-rapida);
+  font-weight: var(--peso-medio);
+}
+.filtros__btn:hover { color: var(--texto-forte); border-color: var(--cor-azul); }
+.filtros__btn.ativo {
+  background: var(--cor-azul);
+  color: var(--texto-no-escuro);
+  border-color: var(--cor-azul);
+}
+.ranking-busca { display: flex; align-items: center; gap: var(--s-2); margin-left: auto; }
+.ranking-busca input {
+  font: inherit; font-size: var(--ts-sm);
+  padding: 0.45rem 0.8rem; min-width: 240px;
+  border: 1px solid var(--borda-forte); border-radius: var(--raio-sm);
+  background: var(--bg-superficie); color: var(--texto-forte);
+}
+.ranking-busca input:focus { outline: 2px solid var(--cor-azul); outline-offset: 1px; }
+
+/* -------- Números do topo --------------------------------- */
+
+.ranking-numeros {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-4);
+  margin-bottom: var(--s-6);
+}
+.ranking-numeros__item {
+  border: 1px solid var(--borda); border-radius: var(--raio-md);
+  padding: var(--s-4) var(--s-5); background: var(--bg-superficie);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.ranking-numeros__item strong { font-family: var(--fonte-mono); font-size: var(--ts-2xl); color: var(--cor-azul); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ranking-numeros__item span { font-family: var(--fonte-mono); font-size: 0.6875rem; letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--texto-fraco); }
+
+/* -------- Grupos e categorias ----------------------------- */
+
+.ranking-grupo { margin-top: var(--s-10); }
+.ranking-grupo__titulo { font-size: var(--ts-xl); margin-bottom: var(--s-5); }
+.ranking-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--s-5); align-items: start; }
+
+.ranking-cat {
+  background: var(--bg-superficie); border: 1px solid var(--borda);
+  border-radius: var(--raio-md); padding: var(--s-5);
+}
+.ranking-cat:has(details[open]) { grid-column: 1 / -1; }
+.ranking-cat__cabecalho { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); margin-bottom: var(--s-4); }
+.ranking-cat__titulo { font-size: var(--ts-base); font-weight: var(--peso-forte); color: var(--texto-forte); }
+.ranking-cat__qtd { font-family: var(--fonte-mono); font-size: 0.6875rem; letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--texto-fraco); white-space: nowrap; }
+
+.ranking-podio { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.ranking-podio__item {
+  display: grid; grid-template-columns: 36px 1fr auto; gap: var(--s-3); align-items: center;
+  padding: var(--s-2) var(--s-3); border-radius: var(--raio-sm); background: var(--neutro-50);
+  border-left: 3px solid var(--borda-forte);
+}
+.ranking-podio__item--ouro { border-left-color: var(--cor-amarelo); }
+.ranking-podio__item--prata { border-left-color: #A9B0BC; }
+.ranking-podio__item--bronze { border-left-color: #C98A4B; }
+.ranking-podio__pos { font-family: var(--fonte-mono); font-weight: var(--peso-semi); color: var(--cor-azul); }
+.ranking-podio__nome { font-weight: var(--peso-medio); color: var(--texto-forte); line-height: 1.3; }
+.ranking-podio__nome small { display: block; font-weight: 400; font-size: var(--ts-sm); color: var(--texto-fraco); }
+.ranking-podio__pts { font-family: var(--fonte-mono); font-size: var(--ts-sm); color: var(--texto-corpo); font-variant-numeric: tabular-nums; }
+
+.ranking-cat__tudo { margin-top: var(--s-4); }
+.ranking-cat__tudo summary {
+  cursor: pointer; font-family: var(--fonte-mono); font-size: 0.6875rem; letter-spacing: var(--tracking-mono);
+  text-transform: uppercase; color: var(--cor-azul); font-weight: var(--peso-medio);
+  padding-top: var(--s-3); border-top: 1px solid var(--borda);
+}
+.ranking-cat__tudo[open] summary { margin-bottom: var(--s-3); }
+.ranking-tabela-rolagem { overflow-x: auto; }
+.ranking-tabela td, .ranking-tabela th { padding: var(--s-2) var(--s-3); }
+.ranking-num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ranking-pos { font-family: var(--fonte-mono); color: var(--cor-azul); white-space: nowrap; }
+.ranking-pts { font-weight: var(--peso-semi); color: var(--texto-forte); }
+.ranking-atleta__nome { display: block; color: var(--texto-forte); font-weight: var(--peso-medio); }
+.ranking-atleta__clube { display: none; font-size: var(--ts-sm); color: var(--texto-fraco); }
+.ranking-desempate { display: block; font-family: var(--fonte-mono); font-size: 0.625rem; letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--texto-fraco); }
+.ranking-linha--ouro .ranking-pos::before, .ranking-linha--prata .ranking-pos::before, .ranking-linha--bronze .ranking-pos::before {
+  content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle;
+}
+.ranking-linha--ouro .ranking-pos::before { background: var(--cor-amarelo); }
+.ranking-linha--prata .ranking-pos::before { background: #A9B0BC; }
+.ranking-linha--bronze .ranking-pos::before { background: #C98A4B; }
+
+/* -------- Como é calculado / torneios --------------------- */
+
+.ranking-sobre { margin-top: var(--s-12); padding-top: var(--s-8); border-top: 1px solid var(--borda); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-10); }
+.ranking-sobre p { color: var(--texto-corpo); max-width: 60ch; }
+.ranking-torneios { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); font-size: var(--ts-sm); }
+.ranking-torneios li { display: grid; grid-template-columns: 56px 1fr auto; gap: var(--s-3); align-items: baseline; }
+.ranking-torneios__data, .ranking-torneios__tipo { font-family: var(--fonte-mono); font-size: 0.6875rem; letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--texto-fraco); }
+
+[hidden] { display: none !important; }
+
+/* -------- Celular ----------------------------------------- */
+
+@media (max-width: 860px) {
+  .ranking-col-detalhe { display: none; }
+  .ranking-sobre { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .filtros { gap: var(--s-4); }
+  .filtros__grupo { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .filtros__grupo::-webkit-scrollbar { display: none; }
+  .filtros__btn, .filtros__rotulo { flex-shrink: 0; white-space: nowrap; }
+  .ranking-busca { width: 100%; margin-left: 0; }
+  .ranking-busca input { flex: 1; min-width: 0; }
+  .ranking-numeros { grid-template-columns: repeat(2, 1fr); }
+  .ranking-grade { grid-template-columns: 1fr; }
+  .ranking-col-clube, .ranking-col-torneios { display: none; }
+  .ranking-atleta__clube { display: block; }
+}

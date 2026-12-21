@@ -249,3 +249,11 @@
   .timeline-evento__data { padding-right: var(--s-3); }
   .timeline-evento__data-sub { font-size: 0.625rem; letter-spacing: 0.02em; }
 }
+
+/* Etapa prevista, ainda sem página */
+.timeline-evento--previsto:hover { border-color: var(--borda); }
+.timeline-evento--previsto.timeline-evento--estadual:hover { border-left-color: var(--cor-azul); }
+.timeline-evento--previsto.timeline-evento--regional:hover { border-left-color: var(--cor-verde); }
+.timeline-evento--previsto.timeline-evento--nacional:hover { border-left-color: var(--cor-amarelo); }
+#timeline-vazio[hidden] { display: none; }
+.timeline-evento[hidden], .timeline-mes[hidden] { display: none; }
