@@ -33,4 +33,5 @@ Os documentos da federação trazem muito dado pessoal. Não publicar: atas com 
 - Os cards de clubes não mostram quantidade de atletas.
 - Ara-Xingu, Tênis de Mesa Virtual e AABB Cuiabá não entram na lista de clubes.
 - Circulares de eventos já realizados ficam com o PDF que está no ar; só eventos futuros precisam da versão oficial.
+- O relatório de distribuição das TRA Ouro 2027 está em Governança completo, com nomes e ano de nascimento dos atletas, por decisão do presidente em 21/12/2026. É exceção, não regra para outras listas de atletas.
 - A página de Transparência segue o modelo de https://idecmt.com/transparencia.
