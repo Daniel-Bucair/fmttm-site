@@ -8,7 +8,7 @@ A IV Copa Mato Grosso foi encerrada no site (`evento-copa-mt-4.html`); o botão 
 
 - [ ] Publicar os resultados em PDF em `assets/docs/resultados/` dos eventos que ainda não os têm (Copa MT I a IV, Liga MT I, III e IV). As planilhas exportadas do CBTM Web estão em `eventos\inscrições e resultados\`, na pasta da Federação.
 - [ ] Agendas da IV Copa: os arquivos em `agendas/` ainda usam o nome antigo `2026-11-28-rak-*`. Renomear exige atualizar os links da página do evento.
-- [ ] Calendário 2027: as 9 etapas da planilha "FMTTM Calendário", pelos dias coloridos de 21/12, já estão em `eventos.html` como PREVISTO, sem página própria: Ligas em 13/02, 19/06, 14/08 e 16/10; Copas MT em 26–28/03, 30/04–02/05, 10–12/09 e 05–07/11; Copa Brasil de 22 a 25/07, em Cuiabá. Ainda falta confirmar:
+- [ ] Calendário 2027: as 9 etapas da planilha "FMTTM Calendário", pelos dias coloridos de 21/12, já estão em `eventos.html` como PREVISTO, sem página própria: Ligas em 13/02, 19/06, 14/08 e 16/10; Copas MT em 26–28/03, 30/04–02/05, 10–12/09 e 05–07/11; Copa Brasil de 23 a 25/07, em Cuiabá (Resolução nº 02/2026; o Caderno de Encargos 2027 ainda diz 22 a 25/07). Ainda falta confirmar:
   - as sedes das quatro Ligas, que aparecem como "Sede a definir". As Copas MT e a Copa Brasil estão em Cuiabá, com sede e datas conforme o Caderno de Encargos 2027.
   Quando sair cada circular, criar a página do evento e trocar o cartão `<div>` por um link.
 - [ ] 2025: o filtro de ano já existe em Eventos, mas não há eventos de 2025 cadastrados no site. As 5 Copas MT (CBTM 4542, 4544, 4545, 4546 e 4547) e a Copa Brasil de 2025 (4554 olímpico e 4551 paralímpico) estão em `eventos\inscrições e resultados\` e já entram no `ranking-2025.html`.
