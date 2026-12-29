@@ -38,7 +38,7 @@ Fotos que servem: horizontais, de jogo, pódio, arbitragem, estrutura e público
 ## 4. Governança
 
 - [ ] Ata que formaliza Danilo Cardoso Ferreira como vice-presidente desde 21/12/2026 (em confecção): publicar em Atas de Assembleias, pelo `preparar.py`.
-- [ ] CPF do presidente aparece no carimbo da assinatura digital de 4 PDFs que já estão no ar: circulares da Copa MT 1ª e 4ª etapas e da Liga MT 2ª etapa, e a Resolução Técnica nº 01/2026 (tabelas de preços). Trocar por cópias sem o CPF e aumentar o `?v=` dos links.
+- [ ] CPF do presidente aparece no carimbo da assinatura digital de 3 PDFs que já estão no ar: circulares da Copa MT 1ª e 4ª etapas e da Liga MT 2ª etapa. Trocar por cópias sem o CPF e aumentar o `?v=` dos links.
 
 ## 5. Conferência geral
 
