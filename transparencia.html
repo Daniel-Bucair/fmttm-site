@@ -94,7 +94,7 @@
           <div class="painel-resumo__item">
             <span class="painel-resumo__rot">Convênios oficiais</span>
             <span class="painel-resumo__num" id="res-convenios">2</span>
-            <span class="painel-resumo__sub" id="res-situacao">1 aprovado · 1 encerrado</span>
+            <span class="painel-resumo__sub" id="res-situacao">1 vigente · 1 encerrado</span>
           </div>
           <div class="painel-resumo__item">
             <span class="painel-resumo__rot">Órgãos parceiros</span>
@@ -386,7 +386,7 @@
       </div>
       <div class="site-footer__base">
         <span>© 2026 FMTTM · Todos os direitos reservados</span>
-        <span>Última atualização · 21 DEZ 2026</span>
+        <span>Última atualização · 31 DEZ 2026</span>
       </div>
     </div>
   </footer>
@@ -398,13 +398,14 @@
     const CONVENIOS = [
       {
         numero: '1341-2026', tipo: 'Termo de Fomento', processo: 'SECEL-PRO-2026/07793', orgao: 'FUNDED', ano: 2026,
-        nome: 'Calendário de Eventos 2027', situacao: 'Aprovado', valor: 500670.23,
-        aviso: 'Projeto aprovado pela SECEL-MT no valor integral, com termo em fase de assinatura. As datas e as remunerações abaixo são as previstas no plano de trabalho.',
+        documento: 'assets/docs/convenios/termo-de-fomento-1341-2026.pdf',
+        nome: 'Calendário de Eventos 2027', situacao: 'Em execução', valor: 500670.23,
+        aviso: 'O arquivo do termo é a via assinada pela Federação e será trocado pela via com a assinatura da SECEL-MT. O valor liberado será informado após o repasse. As remunerações abaixo são as previstas no plano de trabalho.',
         concedente: 'SECEL-MT, por meio do FUNDED-MT', parlamentar: 'Não se aplica: recurso próprio da Secretaria',
-        assinatura: null, publicacao: null,
+        assinatura: '30/12/2026', publicacao: '30/12/2026 · <a href="https://www.iomat.mt.gov.br/portal/edicoes/download/19517" target="_blank" rel="noopener" style="text-decoration:underline">DOE nº 29.387, edição extra</a>, p. 618',
         objeto: 'Realização do Calendário de Eventos da Federação de Tênis de Mesa: quatro etapas da Copa Mato Grosso 2027 e a Copa Brasil, Etapa Cuiabá, com o registro anual de 118 atletas e 12 clubes na CBTM.',
-        liberado: null, inicio: '30/12/2026 (previsto)', fim: '07/12/2027 (previsto)',
-        contas: { previsao: '06/03/2028 (prevista)', apresentacao: null, analise: null, resultado: null },
+        liberado: null, inicio: '30/12/2026', fim: '07/12/2027',
+        contas: { previsao: '06/03/2028', apresentacao: null, analise: 'Até 150 dias, prorrogáveis (Lei nº 13.019/2014, art. 71)', resultado: null },
         dirigentesTitulo: 'Remuneração de administradores e dirigentes (prevista)',
         dirigentes: [['Presidente, na função de coordenador geral', '15 diárias', 10800]],
         equipeTitulo: 'Remuneração da equipe de trabalho (prevista)',
@@ -496,7 +497,7 @@
         <div class="art23__topo"><h4>Informações do Art. 23 · IN nº 002/2026</h4><span>${c.situacao === 'Aprovado' ? 'Aprovado, termo a assinar' : 'Publicado'}</span></div>
         ${c.aviso ? `<p class="art23__aviso">${c.aviso}</p>` : ''}
         <dl class="art23__campos">
-          ${campo('Instrumento', `${c.tipo} nº ${c.numero}`)}
+          ${campo('Instrumento', c.documento ? `<a href="${c.documento}" target="_blank" rel="noopener" style="text-decoration:underline">${c.tipo} nº ${c.numero}</a>` : `${c.tipo} nº ${c.numero}`)}
           ${campo('Processo', c.processo)}
           ${campo('Órgão público concedente', c.concedente)}
           ${campo('Parlamentar (emenda)', c.parlamentar)}
@@ -525,7 +526,7 @@
           ${campo('Devolvido ao Estado (saldo e rendimentos)', c.execucao.devolvido)}
         </dl>
         ${tabela('Despesas por natureza', c.naturezas)}` : ''}
-        <h5>${c.situacao === 'Aprovado' ? 'Remunerações previstas com recursos da parceria' : 'Valores pagos com recursos da parceria'}</h5>
+        <h5>${c.liberado == null ? 'Remunerações previstas com recursos da parceria' : 'Valores pagos com recursos da parceria'}</h5>
         ${tabela(c.dirigentesTitulo, c.dirigentes)}
         ${tabela(c.equipeTitulo, c.equipe)}
         <p class="art23__nota">Arts. 22 e 23 da IN Conjunta SEPLAN/SEFAZ/CGE nº 001/2016, com redação da IN nº 002/2026/SEFAZ/CGE. Os campos “A divulgar” serão preenchidos quando a informação existir.</p>`;
