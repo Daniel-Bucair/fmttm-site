@@ -26,6 +26,7 @@ Site da Federação Matogrossense de Tênis de Mesa. HTML, CSS e JS puros, sem b
 ├── governanca.html      Diretoria, conselho fiscal e documentos
 ├── transparencia.html   Convênios e demonstrativos
 ├── notas.html           Notas oficiais
+├── curso/arbitro.html   Curso de árbitro (gerado a partir da apostila)
 ├── 404.html
 ├── vercel.json          URLs sem .html e regras de cache
 └── assets/
